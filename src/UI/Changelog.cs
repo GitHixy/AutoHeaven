@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.6", "The hoard and its coffer", [
+            new(NoteKind.Improved, "The Accursed Hoard's coffer is opened as soon as it's dug up, before anything else on the floor."),
+            new(NoteKind.Fixed, "The hoard counter goes up when that coffer is opened. In 0.1.5 it could stay where it was."),
+            new(NoteKind.Fixed, "A coffer with a possible trap on the way was given up for the whole floor. Now it's tried again from other places."),
+            new(NoteKind.Fixed, "A coffer left because monsters slept around it is taken once they're gone."),
+            new(NoteKind.Improved, "While resting, the bot doesn't drink a Super-Potion on top of a regen. On floors where HP doesn't come back by itself, it waits for a Super-Potion that's almost ready instead of using an Empyrean Potion."),
+        ]),
         new("0.1.5", "Friends, silver and potions", [
             new(NoteKind.Added, "Komainu, Inugami and Senri: when one is close and the way is safe, the bot walks up to it for its buff. The overlay shows the buff and its time left."),
             new(NoteKind.Fixed, "Silver coffers are still opened when your aetherpool is full: they can hold magicite."),

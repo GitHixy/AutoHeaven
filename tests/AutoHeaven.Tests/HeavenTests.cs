@@ -209,6 +209,19 @@ public class HeavenPolicyTests
         Assert.Equal(used, Pick(c) == Pomander.Serenity);
     }
 
+    [Theory]
+    [InlineData(19, 1, 0.9f, false)]
+    [InlineData(19, 2, 0.9f, true)]
+    [InlineData(19, 1, 0.5f, true)]
+    [InlineData(31, 1, 0.9f, true)]
+    public void AmnesiaOnAnEarlyFloorLeavesTheLastSerenity(int floor, int held, float hp, bool used)
+    {
+        var c = Ctx(floor, (Pomander.Serenity, held));
+        c.Amnesia = true;
+        c.HpRatio = hp;
+        Assert.Equal(used, Pick(c) == Pomander.Serenity);
+    }
+
     [Fact]
     public void SerenityOnFloor99EvenIfItsTheLast()
     {

@@ -90,7 +90,9 @@ public static class HeavenPolicy
         if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
             return (Pomander.Purity, "Pox");
         // Floor 99 always has Gloom and two more enchantments (Maygi).
-        if (cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.CureAmnesia)
+        // Up to 30 the last one is kept from Amnesia too, unless HP runs low.
+        if (cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.CureAmnesia
+            && (p.Floor > 30 || p.Count(Pomander.Serenity) >= 2 || c.HpRatio < 0.6f))
             return (Pomander.Serenity, "Amnesia: no abilities");
         if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Floor == 99 && (c.Gloom || c.BadEnchantment))
             return (Pomander.Serenity, "Floor 99's enchantments");

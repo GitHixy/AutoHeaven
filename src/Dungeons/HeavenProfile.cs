@@ -104,6 +104,7 @@ public sealed class HeavenProfile : IDungeonProfile
     public string ItemName(Pomander item) => item == Pomander.None ? "none" : $"Pomander of {item}";
 
     public string StoneWord => "magicite";
+    public bool StoneClears(byte stone) => stone != 0;
     public (string Name, string What) Stone(byte stone) => stone switch
     {
         1 => ("Inferno", "kills every monster on the floor"),

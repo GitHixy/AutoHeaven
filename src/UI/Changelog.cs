@@ -10,6 +10,10 @@ public static partial class Changelog
     [
         new("0.1.0", "Heaven-on-High", [
             new(NoteKind.Added, "Heaven-on-High solo, floors 1 to 100, on the same core as AutoPalace and AutoOrthos."),
+            new(NoteKind.Added, "Kyusei's menus, save slots, every floor and boss, and the trip back for the next set, with one button."),
+            new(NoteKind.Added, "Its own rules for pomanders and magicite: the last ones are kept for the floors that end runs."),
+            new(NoteKind.Added, "Empyrean Potions bought from the Confederate custodian when they run low, and Max-Potions drunk as they drop."),
+            new(NoteKind.Added, "Silver coffers off the way on floors 31-60, for the aetherpool, only close to full HP: some blow up."),
         ]),
     ];
 }

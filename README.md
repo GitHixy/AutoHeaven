@@ -38,7 +38,7 @@ Heaven-on-High needs *Knocking on Heaven's Door* (level 61, after floor 50 of th
 
 - **Witching** for every new pack of three or more; **Petrification**, then **Frailty**, when there's no Witching left, and as an emergency.
 - **Petrification** for the kills on 97-99, and a spare one from floor 71.
-- **Magicite** kills everything on the floor. It's rare, so it's kept for floors 91-99, a spare one from 81 when the set runs late, and any time from 71 a fight is being lost. The **Elder** one waits for Onra on floor 90.
+- **Magicite** kills everything on the floor. It's rare, so it's kept for floors 91-99, a spare one from 81 when the set runs late, and any time a fight is being lost. The **Elder** one waits for Onra on floor 90.
 - **Raising** kept armed; **Steel** and **Strength** before bosses (not Kenko on 70) and, from floor 71, a spare one for the fights.
 - **Sight** and **Safety** from floor 31, every floor from 61.
 - **Concealment** from floor 71, past a dangerous monster once the way out is open.

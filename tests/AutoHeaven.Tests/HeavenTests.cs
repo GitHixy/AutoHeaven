@@ -225,6 +225,13 @@ public class MagicitePolicyTests
     private static int? Slot(byte[] stones, StoneMoment m) => MagicitePolicy.Decide(stones, m)?.Slot;
 
     [Fact]
+    public void ACarefulFloorDoesNotSpendAStoneEarly()
+    {
+        Assert.Null(Slot([2, 0, 0], Fight(61, hp: 0.6f, raising: false) with { EmergencyHp = 0.65f }));
+        Assert.Equal(0, Slot([2, 0, 0], Fight(61, hp: 0.35f, raising: false) with { EmergencyHp = 0.65f }));
+    }
+
+    [Fact]
     public void TheElderOneWaitsForOnra()
     {
         Assert.Equal(1, Slot([Inferno, Elder, 0], Fight(90, boss: true)));

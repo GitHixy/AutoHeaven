@@ -8,6 +8,12 @@ public static class MagicitePolicy
 {
     public const byte Elder = 4;
 
+    /// <summary>
+    /// With no second life a stone waits for this much HP, however careful the floor is. Past floor 60 HP fell under 65% 45
+    /// times and under 40% 17 times, with the same two deaths after.
+    /// </summary>
+    private const float LastDitch = 0.4f;
+
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which magicite each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
@@ -24,7 +30,7 @@ public static class MagicitePolicy
         foreach (var s in stones) if (s != 0) held++;
 
         // Witched, weakened or petrified already: that fight is dealt with.
-        if (m.HpRatio < m.EmergencyHp && !m.Handled && !m.RaisingArmed && (slot >= 0 || elder >= 0))
+        if (m.HpRatio < System.Math.Min(m.EmergencyHp, LastDitch) && !m.Handled && !m.RaisingArmed && (slot >= 0 || elder >= 0))
             return (slot >= 0 ? slot : elder, $"HP {m.HpRatio:P0} with {m.Aggro} on us and no second life");
         // Its kills land 4 to 5 s later, just before the blow-up.
         if (m.Doomed && !m.Handled && (slot >= 0 || elder >= 0)) return (slot >= 0 ? slot : elder, "one on us is about to blow itself up");

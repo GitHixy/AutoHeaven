@@ -82,7 +82,7 @@ public sealed class HeavenProfile : IDungeonProfile
     public (int From, int To) SilverHunt => (31, 60);
     // Heavenly Shitaibana (67-69): Acid Mist, 5 y around it, lands 11.3 to 12.1 s after a Bloody Caress and again at 13.4.
     // Its poison takes 10% of a tank's HP every 3 s for half a minute.
-    public System.Collections.Generic.IReadOnlyList<AutoPalace.Engine.TimedBlast> TimedBlasts { get; } = [new(8958, 12413, 9.7f, 13.7f, 7.5f, 560)];
+    public System.Collections.Generic.IReadOnlyList<AutoPalace.Engine.TimedBlast> TimedBlasts { get; } = [new(7346, 12413, 9.7f, 13.7f, 7.5f, 560)];
     // What monsters and coffers do drop: Max-Potions, an instant heal.
     public uint InstantPotionItem => 13637;
     public string InstantPotionName => "Max-Potion";

@@ -190,10 +190,10 @@ public class MagicitePolicyTests
 {
     private const byte Inferno = 1, Elder = MagicitePolicy.Elder;
 
-    private static MagiciteMoment Fight(int floor, int aggro = 1, float hp = 1f, bool boss = false, bool raising = true, bool late = false,
-        bool open = false, bool handled = false) => new(floor, boss, true, aggro, hp, 0.45f, raising, open, late, handled);
+    private static StoneMoment Fight(int floor, int aggro = 1, float hp = 1f, bool boss = false, bool raising = true, bool late = false,
+        bool open = false, bool handled = false) => new(floor, boss, true, aggro, hp, 0.45f, raising, open, late, handled) { Title = true };
 
-    private static int? Slot(byte[] stones, MagiciteMoment m) => MagicitePolicy.Decide(stones, m)?.Slot;
+    private static int? Slot(byte[] stones, StoneMoment m) => MagicitePolicy.Decide(stones, m)?.Slot;
 
     [Fact]
     public void TheElderOneWaitsForOnra()

@@ -1,10 +1,5 @@
 namespace AutoPalace.Engine;
 
-/// <summary>What the magicite rule needs to know about the moment.</summary>
-public readonly record struct MagiciteMoment(
-    int Floor, bool Boss, bool InCombat, int Aggro, float HpRatio, float EmergencyHp, bool RaisingArmed, bool PassageOpen,
-    bool SetLate, bool Handled);
-
 /// <summary>
 /// When to use a magicite: it kills everything on the floor and nothing can hurt us for ten seconds. Rare (many sets go
 /// by without one), so none is spent before the floors that can end a run. The Elder one kills a boss outright.
@@ -13,11 +8,15 @@ public static class MagicitePolicy
 {
     public const byte Elder = 4;
 
+    private static readonly string[] Names = ["", "Inferno Magicite", "Crag Magicite", "Vortex Magicite", "Elder Magicite"];
+
+    public static string Name(byte stone) => stone < Names.Length ? Names[stone] : $"magicite {stone}";
+
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which magicite each slot holds, 0 for none.</param>
-    public static (int Slot, string Why)? Decide(byte[] stones, MagiciteMoment m)
+    public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
     {
-        if (!m.InCombat || m.Aggro == 0) return null;
+        if (!m.Title || !m.InCombat || m.Aggro == 0) return null;
         var elder = System.Array.IndexOf(stones, Elder);
         // Onra (90) is the last boss and the longest fight of the climb.
         if (m.Boss) return m.Floor == 90 && elder >= 0 ? (elder, "the last boss: Elder Magicite ends it") : null;

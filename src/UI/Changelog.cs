@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.3", "EchoAI starts watching", [
+            new(NoteKind.Added, "EchoAI, the plugin's own model: in every fight the overlay shows how likely your HP is to fall under 30% in the next ten seconds, why, and how its warnings turned out. It runs on your PC and for now only watches. The fight recordings you share train it, and the plan is to let it make decisions; Settings turn sharing off."),
+            new(NoteKind.Improved, "With three Petrifications or three Frailties held, one is used on the next group of monsters. Two stay for emergencies."),
+            new(NoteKind.Improved, "With three Concealments held, one gets you past a dangerous monster once the way out is open, on every floor. Before, only from 71."),
+            new(NoteKind.Added, "Fake Beacons: a Safety disarms them, and without one the bot rests to nearly full HP before stepping on an exit it isn't sure of."),
+            new(NoteKind.Improved, "Up to floor 30 the last Serenity is kept from Amnesia, unless HP runs low."),
+            new(NoteKind.Changed, "Floor reports also say which pomanders and stones you held when the floor began."),
+        ]),
         new("0.1.2", "Amnesia", [
             new(NoteKind.Fixed, "Amnesia: Serenity is used in a fight too. With the exit open the last one is kept for a later floor."),
             new(NoteKind.Fixed, "With no second life ready, a stone waits for 40% HP. On hard floors it went at 65% with one monster on us."),

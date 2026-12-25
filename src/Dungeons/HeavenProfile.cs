@@ -92,6 +92,8 @@ public sealed class HeavenProfile : IDungeonProfile
     // What monsters and coffers do drop: Max-Potions, an instant heal.
     public uint InstantPotionItem => 13637;
     public string InstantPotionName => "Max-Potion";
+    // A Super-Potion heals half as much again (2,880 against 1,920; high quality 3,600 against 2,400).
+    public System.Collections.Generic.IReadOnlyList<(uint Id, string Name)> InstantPotions { get; } = [(23167, "Super-Potion"), (13637, "Max-Potion")];
 
     // DeepDungeon row 2's sixteen slots: the Palace's without its transformations, and three of its own.
     public Pomander[] Items { get; } =

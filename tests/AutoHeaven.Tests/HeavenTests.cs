@@ -201,6 +201,18 @@ public class HeavenPolicyTests
         c.Palace.Floor = 85;
         Assert.Null(Pick(c));
     }
+
+    [Theory]
+    [InlineData(2, false, true)]
+    [InlineData(2, true, false)]   // the floor is over: the second one waits for the next
+    [InlineData(3, true, true)]    // a full stack
+    public void SerenityForAnEnchantmentIsKeptOnceTheBeaconIsOpen(int count, bool open, bool used)
+    {
+        var c = Ctx(67, (Pomander.Serenity, count));
+        c.BadEnchantment = true;
+        if (open) c.Palace.PassageProgress = 11;
+        Assert.Equal(used, Pick(c) == Pomander.Serenity);
+    }
 }
 
 public class MagicitePolicyTests

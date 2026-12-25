@@ -94,7 +94,7 @@ public static class HeavenPolicy
             && (c.Amnesia || (p.Floor == 99 && (c.Gloom || c.BadEnchantment))))
             return (Pomander.Serenity, c.Amnesia ? "Amnesia: no abilities" : "Floor 99's enchantments");
         // Other bad enchantments, and Gloom from 71, only from a stack of two: the last one is kept for a no-items floor.
-        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= 2
+        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= (p.PassageActive ? 3 : 2)
             && (c.BadEnchantment || (p.Floor > 70 && c.Gloom)))
             return (Pomander.Serenity, "Bad floor enchantment");
 

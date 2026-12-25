@@ -1,0 +1,43 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <AssemblyTitle>AutoHeaven</AssemblyTitle>
+    <Product>AutoHeaven</Product>
+    <Copyright>Copyright © GitHixy 2026</Copyright>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!--
+    The shared deep dungeon core (GitHixy/DeepDungeonCore), compiled in from source: the sibling folder when it's
+    there (local work, one edit for every plugin), the core/ submodule otherwise (CI).
+  -->
+  <PropertyGroup>
+    <DeepCoreDir Condition="'$(DeepCoreDir)' == '' And Exists('$(MSBuildThisFileDirectory)..\DeepDungeonCore\DeepCore.props')">$(MSBuildThisFileDirectory)..\DeepDungeonCore\</DeepCoreDir>
+    <DeepCoreDir Condition="'$(DeepCoreDir)' == ''">$(MSBuildThisFileDirectory)core\</DeepCoreDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="core\**" />
+    <None Remove="core\**" />
+    <EmbeddedResource Remove="core\**" />
+  </ItemGroup>
+  <Import Project="$(DeepCoreDir)DeepCore.props" />
+
+  <ItemGroup>
+    <!-- The unit tests are their own project. -->
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <InternalsVisibleTo Include="AutoHeaven.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Dalamud shows a plugin's icon from images/icon.png next to its dll. -->
+    <Content Include="icon.png" Link="images\icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Mob data from NecroLens (MIT, Jukkales): aggro type, patrols, danger. See data/NECROLENS-LICENSE.txt. -->
+    <EmbeddedResource Include="data\necrolens-mobs.json" LogicalName="AutoHeaven.necrolens-mobs.json" />
+  </ItemGroup>
+</Project>

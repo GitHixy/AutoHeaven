@@ -1,0 +1,20 @@
+{
+  "Author": "GitHixy",
+  "Name": "AutoHeaven",
+  "Punchline": "Press Start. Climb Heaven-on-High alone, floor 1 to 100.",
+  "InternalName": "AutoHeaven",
+  "Description": "AutoHeaven runs Heaven-on-High for you, solo, from the moment you press Start: it travels to Onokoro, talks to Kyusei, picks and resets save slots, enters, fights, uses pomanders and magicite, steps on the Beacon of Passage and comes back for the next set, until floor 100.\n\nWHAT YOU GET\n\n- One button. Teleport, Kyusei's menus, save slots, the duty pop-up, every floor, every boss and the way out, with nothing for you to click.\n- One goal: the solo run from floor 1 to 100 for Lone Hero, set after set, the save kept between sessions.\n- A brain that learns from every floor it plays: how hard to pull, when to just head for the exit, which monsters hurt and which pomanders save the day.\n- Pomanders used on purpose: Witching, Petrification and Frailty when a pull goes wrong, Concealment past a dangerous monster, Steel and Strength before bosses and on the last thirty floors, Sight and Safety where traps kill, Raising kept armed.\n- Magicite saved for the floors that end runs, and an Elder Magicite for the last boss.\n- Empyrean Potions bought from the Confederate custodian when they run low, and drunk freely from floor 71.\n- Works for every combat job, on top of BossMod (VBM): its AI, its rotations and its Deep Dungeon module (all nine bosses), plus vnavmesh to walk around Onokoro.\n- The same core as AutoPalace and AutoOrthos: walking, traps, fights, learning and maps improve for all of them.\n\nGETTING STARTED\n\nInstall BossMod (VBM), vnavmesh and, for trap locations, Palantir. Type /autoheaven (or /aheav), check the Run tab is all green, and press Start.\nFound a bug? Settings > Diagnostics copies a report for you, or come and talk about it on Discord: https://discord.gg/9kjUjWDBkJ\n\nGOOD TO KNOW\n\nAutoHeaven plays the game for you, which is why it lives in a custom repository and will never be on the official one. It shares anonymous figures (floors, deaths, hits) so every player learns from the others; you can turn that off in Settings.",
+  "ApplicableVersion": "any",
+  "LoadPriority": 0,
+  "CanUnloadAsync": false,
+  "RepoUrl": "https://github.com/GitHixy/AutoHeaven",
+  "Tags": [
+    "deep dungeon",
+    "heaven-on-high",
+    "hoh",
+    "solo",
+    "automation",
+    "bossmod",
+    "vnavmesh"
+  ]
+}

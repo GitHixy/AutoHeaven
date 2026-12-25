@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using System;
+using System.Numerics;
+using AutoPalace.Game;
+
+namespace AutoPalace.Dungeons;
+
+/// <summary>
+/// Heaven-on-High: Kyusei on Onokoro in the Ruby Sea, floors 1-100, Beacon of Passage, Empyrean Potions, pomanders and
+/// magicite. Ids from the game's sheets (DeepDungeon row 2, EObj, ENpc) and VBM's Deep Dungeon module.
+/// </summary>
+public sealed class HeavenProfile : IDungeonProfile
+{
+    public string PluginName => "AutoHeaven";
+    public string ShortCommand => "/aheav";
+    public string Tagline => "Heaven-on-High, solo, on autopilot";
+    public string SiteApi => "autoheaven";
+    public string RepoUrl => "https://github.com/GitHixy/AutoHeaven";
+
+    public string Name => "Heaven-on-High";
+    public string Inside => "Heaven-on-High";
+    public uint DeepDungeonId => 2;
+    public int LastFloor => 100;
+    public int ShortcutFloor => 21;
+    public string ShortcutWords => "twenty-one";
+    public (int Floor, string Title)[] Goals { get; } = [(100, "Lone Hero")];
+    public string DataKey => "HeavenOnHigh";
+
+    // Maygi's handbook: from 51 nearly every marked area kills, from 61 "things start to get spicy", from 71 plain
+    // attacks alone can kill and a second monster is death for anyone but a tank.
+    public int DeepFloor => 71;
+    public int PairsApartFrom => 61;
+    public int AreasKillFrom => 51;
+
+    // Floor 1 starts at 61, the dungeon syncs to 70.
+    public int LevelCap => 70;
+    public int WantedLevel(int floor) => Math.Min(70, 61 + (floor + 2) / 3);
+
+    // A boss every ten floors to 90. Floor 100 is only the way out, like the Palace's 200: the end of its set all the same.
+    public bool IsBossFloor(int floor) => floor > 0 && floor % 10 == 0;
+    public int Bracket(int floor) => floor <= 0 ? 0 : Math.Clamp((floor - 1) / 10, 0, 9);
+
+    public string EntryPlace => "Onokoro";
+    public ushort EntryTerritory => 613;   // The Ruby Sea
+    public uint EntryAetheryte => 106;     // Onokoro
+    public uint EntryNpc => 1025846;
+    public string EntryNpcName => "Kyusei";
+    public Vector3 EntryNpcPosition => new(-2.00f, 3.03f, -611.34f);
+
+    public uint AppraiserNpc => 1025847;
+    public string AppraiserName => "the Confederate appraiser";
+    public Vector3 AppraiserPosition => new(-6.89f, 2.95f, -612.11f);
+    public string SackSuffix => "-haloed Sack";
+
+    public uint PassageObject => 2009507;  // Beacon of Passage
+    public string PassageName => "Beacon";
+    // Fitted on the corridors between rooms: 64 or 56 y east-west depending on the set, 56 north-south.
+    public Vector2 RoomPitch => new(60f, 56f);
+    public uint BossExitObject => 2009506; // Beacon of Return
+    public uint LobbyExitObject => 2009523;
+    public uint SilverCoffer => 2007357;
+    public uint GoldCoffer => 2007358;
+    public uint HoardObject => 2007542;
+    // The Palace's five (the landmine first) and the otter trap, which halves HP and takes every action away for 30 s.
+    public uint[] TrapObjects { get; } = [2007182, 2007183, 2007184, 2007185, 2007186, 2009504];
+    public IReadOnlyDictionary<uint, BossPush> BossPushes { get; } = new Dictionary<uint, BossPush>();
+
+    public uint PotionItem => 23163;
+    public string PotionName => "Empyrean Potion";
+    // The Confederate custodian runs the exchange from a talk script: its shop has no name of its own.
+    public string PotionMenuEntry => "Empyrean Potsherd";
+    // Twenty for one potsherd: bought like Eureka Orthos's, but the last thirty floors want one running in every fight.
+    public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
+    public bool PotionsDrop => false;
+    public int PotionsFreelyFrom => 71;
+    // What the coffers do hold: Super-Potions, an instant heal.
+    public uint InstantPotionItem => 23167;
+    public string InstantPotionName => "Super-Potion";
+
+    // DeepDungeon row 2's sixteen slots: the Palace's without its transformations, and three of its own.
+    public Pomander[] Items { get; } =
+    [
+        Pomander.Safety, Pomander.Sight, Pomander.Strength, Pomander.Steel, Pomander.Affluence, Pomander.Flight,
+        Pomander.Alteration, Pomander.Purity, Pomander.Fortune, Pomander.Witching, Pomander.Serenity,
+        Pomander.Frailty, Pomander.Concealment, Pomander.Intuition, Pomander.Raising, Pomander.Petrification,
+    ];
+
+    public Pomander[] Transformations { get; } = [];
+    public Pomander? KillTransformation => null;
+
+    public Pomander ItemOfRow(uint row) => row switch
+    {
+        >= 1 and <= 11 => (Pomander)row,
+        14 => Pomander.Intuition,
+        15 => Pomander.Raising,
+        17 => Pomander.Frailty,
+        18 => Pomander.Concealment,
+        19 => Pomander.Petrification,
+        _ => Pomander.None,
+    };
+
+    public string ItemName(Pomander item) => item == Pomander.None ? "none" : $"Pomander of {item}";
+
+    public (int Floor, string Name)[] Bosses { get; } =
+    [
+        (10, "Mojabune"), (20, "Beccho"), (30, "Hiruko"), (40, "Bhima"), (50, "Gozu"),
+        (60, "Suikazura"), (70, "Kenko"), (80, "Kajigakaka"), (90, "Onra"),
+    ];
+}

@@ -1,0 +1,176 @@
+using System;
+using AutoPalace.Game;
+
+namespace AutoPalace.Engine;
+
+/// <summary>
+/// Which pomander to use right now, if any, in Heaven-on-High. Big pulls and emergencies first, then cures, then the
+/// boss and danger buffs, then the floor-start routine. The same shape as the Palace's rules, with three of its own in
+/// place of Rage, Lust and Resolution: Frailty (every monster on the floor deals 30% less and takes 30% more for three
+/// minutes), Petrification (every monster is stone for 30 s and dies in a hit) and Concealment (unseen by monsters and
+/// traps until we act or get hit). "Maygi" is Maygi's Heaven-on-High handbook.
+/// </summary>
+public static class HeavenPolicy
+{
+    public static (Pomander Pomander, string Why)? Decide(PomanderContext c)
+    {
+        var p = c.Palace;
+        var cfg = c.Config;
+        if (!cfg.AutoPomanders || c.Transfigured) return null;
+
+        bool Has(Pomander x) => p.Count(x) > 0;
+        bool Fresh(Pomander x) => Has(x) && !c.UsedThisFloor.Contains(x);
+        var title = c.Kind == RunKind.Title;
+
+        // No items: Serenity is the only way out. Up to 30 the potions are hardly needed and the last one is kept.
+        if (c.ItemPenalty)
+            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 30 || p.Count(Pomander.Serenity) >= 2)
+                ? (Pomander.Serenity, "No items on this floor") : null;
+        // Steel and Strength carry over floors: a new one while the last has more than two minutes left wastes it.
+        bool Lasts(Pomander x) => x switch
+        {
+            Pomander.Steel => c.SteelLeft > 120,
+            Pomander.Strength => c.StrengthLeft > 120,
+            _ => false,
+        };
+        // Witching for each new pack, never two on the same one.
+        bool WitchingReady() => Has(Pomander.Witching)
+                                && (!c.UsedThisFloor.Contains(Pomander.Witching)
+                                    || (c.SinceWitching > TimeSpan.FromSeconds(25) && c.FreshAggro >= 2));
+        // The last Steel and Strength of a set belong to its boss. Kenko (70) needs neither (Maygi).
+        var hardSet = title && !p.IsBossFloor && p.Floor % 10 >= 6 && p.Floor is < 61 or > 70 and < 91;
+        bool Spare(Pomander x) => Fresh(x) && (!hardSet || x is not (Pomander.Steel or Pomander.Strength) || p.Count(x) > 1);
+
+        // ------------------------------------------------------------ big pulls
+        var bigPull = c.TankPacks ? c.Aggro >= 5 || (c.Aggro >= 4 && c.HpRatio < 0.5f) || (c.Aggro >= 3 && c.HpRatio < 0.4f) : c.Aggro >= 3;
+        var petrified = c.UsedThisFloor.Contains(Pomander.Petrification);
+        if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor)
+        {
+            if (WitchingReady()) return (Pomander.Witching, $"{c.Aggro} enemies on us");
+            // One answer per pack: what's on us is witched already.
+            if (c.SinceWitching >= TimeSpan.FromSeconds(25))
+            {
+                if (Fresh(Pomander.Petrification)) return (Pomander.Petrification, $"{c.Aggro} enemies on us and no Witching: Petrification");
+                if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"{c.Aggro} enemies on us and no Witching: Frailty");
+            }
+        }
+
+        // ------------------------------------------------------------ emergencies
+        if (cfg.PomanderEmergency && c.InCombat && c.HpRatio < c.Plan.EmergencyHp)
+        {
+            if (title && !c.RaisingArmed && Has(Pomander.Raising))
+                return (Pomander.Raising, $"HP {c.HpRatio:P0}: a second life now");
+            if (c.Aggro >= 2 && WitchingReady() && !p.IsBossFloor)
+                return (Pomander.Witching, $"HP {c.HpRatio:P0} with {c.Aggro} enemies on us");
+            if (!c.AllWitched && (p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
+                return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");
+            if (!p.IsBossFloor && !c.AllWitched && c.Aggro >= 1)
+            {
+                if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"HP {c.HpRatio:P0}: weaken them");
+                if (Fresh(Pomander.Petrification) && (c.Aggro >= 2 || c.HpRatio < 0.4f))
+                    return (Pomander.Petrification, $"HP {c.HpRatio:P0} with {c.Aggro} on us: turn them to stone");
+            }
+        }
+
+        // The kills the Beacon still wants, a hit each: on 97-99, the hardest floors, any Petrification; from 71 a spare one
+        // or whenever the set runs out of time.
+        if (title && c.InCombat && !p.IsBossFloor && !p.PassageActive && p.Floor >= 71 && c.Aggro >= 1 && c.MonstersNear >= 2
+            && Fresh(Pomander.Petrification) && (p.Floor >= 97 || p.Count(Pomander.Petrification) >= 2 || c.RageForTime))
+            return (Pomander.Petrification, p.Floor >= 97 ? "97-99: every monster to stone" : "the kills in a hit each");
+        // Behind the clock: 30% more damage taken by everything on the floor.
+        if (title && c.InCombat && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && !petrified && Fresh(Pomander.Frailty))
+            return (Pomander.Frailty, "the set's clock is running out: Frailty for the kills");
+
+        // ------------------------------------------------------------ cures
+        if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
+            return (Pomander.Purity, "Pox");
+        // Floor 99 always has Gloom and two more enchantments (Maygi).
+        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity)
+            && (c.Amnesia || (p.Floor == 99 && (c.Gloom || c.BadEnchantment))))
+            return (Pomander.Serenity, c.Amnesia ? "Amnesia: no abilities" : "Floor 99's enchantments");
+        // Other bad enchantments, and Gloom from 71, only from a stack of two: the last one is kept for a no-items floor.
+        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= 2
+            && (c.BadEnchantment || (p.Floor > 70 && c.Gloom)))
+            return (Pomander.Serenity, "Bad floor enchantment");
+
+        if (c.InCombat) return null;
+
+        // Keep a Raising on us all the time: it stays until a KO uses it or the set ends.
+        if (title && !c.RaisingArmed && Fresh(Pomander.Raising))
+            return (Pomander.Raising, "A second life ready");
+
+        // ------------------------------------------------------------ boss floor, before the pull
+        if (p.IsBossFloor)
+        {
+            if (c.BossEngaged || c.BossBuffsDone || p.Floor == 100) return null;
+            // Up to 50 they come back faster than they go; Kenko (70) needs none and 71-80 wants them all; the last two
+            // bosses get everything.
+            bool ForBoss(Pomander x) => Fresh(x) && !Lasts(x) && (p.Floor is <= 50 or >= 80 || p.Count(x) >= 3);
+            if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Steel)) return (Pomander.Steel, "Boss ahead");
+            if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Strength)) return (Pomander.Strength, "Boss ahead");
+            return null;
+        }
+
+        // ------------------------------------------------------------ a known killer is close
+        if (c.DangerNear && title)
+        {
+            // The way is open: past it unseen.
+            if (p.Floor >= 71 && p.PassageActive && Fresh(Pomander.Concealment))
+                return (Pomander.Concealment, "Dangerous monster on the way out: past it unseen");
+            if (!c.DangerBuffsDone)
+            {
+                bool Plenty(Pomander x) => Spare(x) && !Lasts(x) && p.Count(x) >= (p.Floor >= 71 ? 2 : 3);
+                if (Plenty(Pomander.Steel)) return (Pomander.Steel, "Dangerous monster nearby");
+                if (Plenty(Pomander.Strength)) return (Pomander.Strength, "Dangerous monster nearby");
+            }
+        }
+
+        // ------------------------------------------------------------ deep floors
+        // From 71 one monster's plain attacks can kill: a spare Steel on every floor, then a spare Strength. Past 90 there
+        // is no boss left to keep one for.
+        if (title && p.Floor >= 71)
+            foreach (var x in new[] { Pomander.Steel, Pomander.Strength })
+                if (p.Count(x) >= (p.Floor > 90 ? 1 : 2) && Fresh(x) && !Lasts(x))
+                    return (x, "Deep floor: a spare one for the fights");
+        if (title && c.SetLate && Spare(Pomander.Strength) && !Lasts(Pomander.Strength) && p.Count(Pomander.Strength) >= 2)
+            return (Pomander.Strength, "Catching up on the set clock");
+
+        // ------------------------------------------------------------ the hoard
+        if (c.HoardSensed && !c.Plan.Caution && Fresh(Pomander.Intuition))
+            return (Pomander.Intuition, "The Accursed Hoard is on this floor");
+
+        return c.FloorStartDone ? null : FloorStart(c, title, Has, Fresh);
+    }
+
+    private static (Pomander Pomander, string Why)? FloorStart(PomanderContext c, bool title, Func<Pomander, bool> has, Func<Pomander, bool> fresh)
+    {
+        var p = c.Palace;
+        var lastOfSet = p.Floor % 10 == 9;
+        if (!title)
+        {
+            if (!lastOfSet && fresh(Pomander.Affluence)) return (Pomander.Affluence, "More coffers on the next floor");
+            return fresh(Pomander.Fortune) ? (Pomander.Fortune, "Better coffers") : null;
+        }
+
+        // The otter trap takes every action away for 30 s, and from 61 a luring trap is death: see them or switch them
+        // off, spares before that. The last floor before a boss spends them too, since the boss floor has none.
+        var deadly = p.Floor >= 61 || lastOfSet;
+        if (p.Floor >= 31 && p.Count(Pomander.Safety) >= (deadly ? 1 : 2) && fresh(Pomander.Safety))
+            return (Pomander.Safety, deadly ? "Deep floor: disarm the traps" : "Disarm the traps (a spare Safety)");
+        if (p.Floor >= 31 && p.Count(Pomander.Sight) >= (deadly ? 1 : 2) && fresh(Pomander.Sight) && !c.UsedThisFloor.Contains(Pomander.Safety))
+            return (Pomander.Sight, deadly ? "Deep floor: show the traps" : "Show the traps (a spare Sight)");
+        // Maygi: not past the seventh floor of a set, and not where every second counts.
+        if (p.Floor < 71 && p.Floor % 10 is >= 1 and <= 7 && p.Count(Pomander.Intuition) >= 2 && fresh(Pomander.Intuition))
+            return (Pomander.Intuition, "Look for the Accursed Hoard (a spare Intuition)");
+        // The next floor holds a boss, or nothing at all.
+        if (!lastOfSet && fresh(Pomander.Flight) && (p.Floor >= 70 || p.Count(Pomander.Flight) >= 2))
+            return (Pomander.Flight, "Fewer monsters on the next floor");
+        if (c.UsedThisFloor.Contains(Pomander.Fortune) || c.UsedThisFloor.Contains(Pomander.Affluence)) return null;
+        // Affluence and Flight together only fill the next floor for nothing: from 91 the coffers aren't worth it.
+        var affluence = !lastOfSet && p.Floor < 91;
+        var killsHere = c.Plan.Clear != Learning.ClearMode.Passage || !affluence;
+        if (killsHere && has(Pomander.Fortune)) return (Pomander.Fortune, "Better coffers (a floor of kills)");
+        if (affluence && has(Pomander.Affluence)) return (Pomander.Affluence, "More coffers on the next floor");
+        return has(Pomander.Fortune) ? (Pomander.Fortune, "Better coffers") : null;
+    }
+}

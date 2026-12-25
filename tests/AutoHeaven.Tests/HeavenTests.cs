@@ -1,0 +1,233 @@
+using AutoPalace.Dungeons;
+using AutoPalace.Engine;
+using AutoPalace.Game;
+using AutoPalace.Learning;
+using AutoPalace.Models;
+using Xunit;
+
+namespace AutoHeaven.Tests;
+
+/// <summary>Heaven-on-High's profile: the values the rest of the plugin builds on.</summary>
+public class HeavenProfileTests
+{
+    private static readonly IDungeonProfile P = Dungeon.Current;
+
+    [Fact]
+    public void Identity()
+    {
+        Assert.Equal("AutoHeaven", P.PluginName);
+        Assert.Equal("autoheaven", P.SiteApi);
+        Assert.Equal(2u, P.DeepDungeonId);
+        Assert.Equal(100, P.LastFloor);
+    }
+
+    [Theory]
+    [InlineData(10, true)]
+    [InlineData(90, true)]
+    [InlineData(99, false)]
+    [InlineData(100, true)]
+    [InlineData(1, false)]
+    public void BossFloors(int floor, bool boss) => Assert.Equal(boss, P.IsBossFloor(floor));
+
+    [Theory]
+    [InlineData(1u, Pomander.Safety)]
+    [InlineData(11u, Pomander.Serenity)]
+    [InlineData(12u, Pomander.None)]       // Rage, the Palace's
+    [InlineData(14u, Pomander.Intuition)]
+    [InlineData(15u, Pomander.Raising)]
+    [InlineData(16u, Pomander.None)]       // Resolution, the Palace's
+    [InlineData(17u, Pomander.Frailty)]
+    [InlineData(18u, Pomander.Concealment)]
+    [InlineData(19u, Pomander.Petrification)]
+    [InlineData(20u, Pomander.None)]       // Lethargy, Eureka Orthos's
+    public void SheetRowsAreThePomanders(uint row, Pomander item) => Assert.Equal(item, P.ItemOfRow(row));
+
+    [Fact]
+    public void SixteenDifferentItemsThatFitTheSnapshot()
+    {
+        Assert.Equal(16, P.Items.Distinct().Count());
+        Assert.All(P.Items, i => Assert.True((int)i < PalaceSnapshot.ItemKinds));
+        Assert.Contains(2009504u, P.TrapObjects); // the otter trap
+    }
+
+    [Theory]
+    [InlineData(1, 62)]
+    [InlineData(30, 70)]
+    public void WantedLevelReachesTheCap(int floor, int level) => Assert.Equal(level, P.WantedLevel(floor));
+}
+
+/// <summary>One situation each and the pomander (or none) it should give.</summary>
+public class HeavenPolicyTests
+{
+    private static readonly Arm Steady = new("steady", "Level: level up, then the Beacon", ClearMode.Leveling, 0, 1);
+
+    private static PomanderContext Ctx(int floor, params (Pomander P, int N)[] bag)
+    {
+        var c = new PomanderContext
+        {
+            Palace = new PalaceSnapshot { InPalace = true, Floor = floor },
+            Config = new Configuration(),
+            Kind = RunKind.Title,
+            Plan = new FloorPlan(Steady, Steady.Clear, Steady.MaxPull, true, false, false, 0.45, "test"),
+            HpRatio = 1f,
+            FloorStartDone = true,
+            BossBuffsDone = true,
+            DangerBuffsDone = true,
+        };
+        foreach (var (p, n) in bag) c.Palace.Pomanders[(int)p] = n;
+        return c;
+    }
+
+    private static PomanderContext Fight(PomanderContext c, int aggro, float hp = 1f, int near = 1)
+    {
+        c.InCombat = true;
+        c.Aggro = aggro;
+        c.HpRatio = hp;
+        c.MonstersNear = near;
+        return c;
+    }
+
+    private static Pomander? Pick(PomanderContext c) => HeavenPolicy.Decide(c)?.Pomander;
+
+    [Fact]
+    public void EmptyBagGivesNothing() => Assert.Null(Pick(Ctx(15)));
+
+    [Fact]
+    public void APackIsWitchedFirstThenTurnedToStoneThenWeakened()
+    {
+        Assert.Equal(Pomander.Witching, Pick(Fight(Ctx(45, (Pomander.Witching, 1), (Pomander.Petrification, 1), (Pomander.Frailty, 1)), 3)));
+        Assert.Equal(Pomander.Petrification, Pick(Fight(Ctx(45, (Pomander.Petrification, 1), (Pomander.Frailty, 1)), 3)));
+        Assert.Equal(Pomander.Frailty, Pick(Fight(Ctx(45, (Pomander.Frailty, 1)), 3)));
+    }
+
+    [Fact]
+    public void NothingMoreOnAPackJustWitched()
+    {
+        var c = Fight(Ctx(45, (Pomander.Petrification, 1), (Pomander.Frailty, 1)), 3);
+        c.UsedThisFloor.Add(Pomander.Witching);
+        c.SinceWitching = TimeSpan.FromSeconds(5);
+        Assert.Null(Pick(c));
+    }
+
+    [Theory]
+    [InlineData(75, 1, false, null)]                    // the last one waits for 97-99
+    [InlineData(75, 2, false, Pomander.Petrification)]
+    [InlineData(75, 1, true, Pomander.Petrification)]   // the hour is running out
+    [InlineData(65, 3, false, null)]
+    [InlineData(98, 1, false, Pomander.Petrification)]
+    public void PetrificationForTheKills(int floor, int count, bool late, Pomander? expected)
+    {
+        var c = Fight(Ctx(floor, (Pomander.Petrification, count)), 1, near: 3);
+        c.RageForTime = late;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Fact]
+    public void NoPetrificationForKillsOnceTheWayIsOpen()
+    {
+        var c = Fight(Ctx(98, (Pomander.Petrification, 1)), 1, near: 3);
+        c.Palace.PassageProgress = 11;
+        Assert.Null(Pick(c));
+    }
+
+    [Theory]
+    [InlineData(70, 1, null)]              // Kenko needs none, 71-80 does
+    [InlineData(70, 3, Pomander.Steel)]
+    [InlineData(80, 1, Pomander.Steel)]
+    [InlineData(30, 1, Pomander.Steel)]
+    [InlineData(100, 3, null)]             // no boss there
+    public void SteelForTheBoss(int floor, int count, Pomander? expected)
+    {
+        var c = Ctx(floor, (Pomander.Steel, count));
+        c.BossBuffsDone = false;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(75, 1, null)]              // the boss's
+    [InlineData(75, 2, Pomander.Steel)]
+    [InlineData(93, 1, Pomander.Steel)]    // no boss left to keep it for
+    [InlineData(65, 2, null)]
+    public void ASpareSteelForTheDeepFloors(int floor, int count, Pomander? expected)
+        => Assert.Equal(expected, Pick(Ctx(floor, (Pomander.Steel, count))));
+
+    [Theory]
+    [InlineData(11, Pomander.Concealment)]
+    [InlineData(5, null)]
+    public void PastADangerousMonsterUnseenOnceTheWayIsOpen(int progress, Pomander? expected)
+    {
+        var c = Ctx(85, (Pomander.Concealment, 1));
+        c.DangerNear = true;
+        c.Palace.PassageProgress = progress;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(45, 1, null)]
+    [InlineData(45, 2, Pomander.Safety)]
+    [InlineData(62, 1, Pomander.Safety)]
+    [InlineData(39, 1, Pomander.Safety)]   // the boss floor has no traps
+    [InlineData(12, 3, null)]
+    public void SafetyWhereTrapsKill(int floor, int count, Pomander? expected)
+    {
+        var c = Ctx(floor, (Pomander.Safety, count));
+        c.FloorStartDone = false;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Fact]
+    public void SerenityOnFloor99EvenIfItsTheLast()
+    {
+        var c = Ctx(99, (Pomander.Serenity, 1));
+        c.Gloom = true;
+        Assert.Equal(Pomander.Serenity, Pick(c));
+        c.Palace.Floor = 85;
+        Assert.Null(Pick(c));
+    }
+}
+
+public class MagicitePolicyTests
+{
+    private const byte Inferno = 1, Elder = MagicitePolicy.Elder;
+
+    private static MagiciteMoment Fight(int floor, int aggro = 1, float hp = 1f, bool boss = false, bool raising = true, bool late = false,
+        bool open = false, bool handled = false) => new(floor, boss, true, aggro, hp, 0.45f, raising, open, late, handled);
+
+    private static int? Slot(byte[] stones, MagiciteMoment m) => MagicitePolicy.Decide(stones, m)?.Slot;
+
+    [Fact]
+    public void TheElderOneWaitsForOnra()
+    {
+        Assert.Equal(1, Slot([Inferno, Elder, 0], Fight(90, boss: true)));
+        Assert.Null(Slot([Inferno, 0, 0], Fight(90, boss: true)));
+        Assert.Null(Slot([Elder, 0, 0], Fight(80, boss: true)));
+        Assert.Null(Slot([Elder, 0, 0], Fight(85, aggro: 3, hp: 0.3f)));
+        Assert.Equal(0, Slot([Elder, 0, 0], Fight(97)));
+    }
+
+    [Theory]
+    [InlineData(98, 1, false, true)]
+    [InlineData(93, 1, false, false)]
+    [InlineData(93, 2, false, true)]
+    [InlineData(85, 2, false, false)]
+    [InlineData(85, 2, true, true)]
+    [InlineData(65, 3, true, false)]
+    public void OnlyWhereRunsEnd(int floor, int held, bool late, bool used)
+    {
+        var stones = new byte[3];
+        for (var i = 0; i < held; i++) stones[i] = Inferno;
+        Assert.Equal(used, Slot(stones, Fight(floor, late: late)) != null);
+    }
+
+    [Fact]
+    public void AnyFloorWhenTheRunIsAboutToEnd()
+    {
+        Assert.Equal(0, Slot([Inferno, 0, 0], Fight(35, aggro: 3, hp: 0.3f, raising: false)));
+        Assert.Equal(0, Slot([Elder, 0, 0], Fight(35, aggro: 3, hp: 0.3f, raising: false)));
+        Assert.Null(Slot([Inferno, 0, 0], Fight(35, aggro: 3, hp: 0.3f)));
+        Assert.Null(Slot([Inferno, 0, 0], Fight(35, aggro: 3, hp: 0.3f, raising: false, handled: true)));
+    }
+
+    [Fact]
+    public void NotOnceTheWayIsOpen() => Assert.Null(Slot([Inferno, 0, 0], Fight(98, open: true)));
+}

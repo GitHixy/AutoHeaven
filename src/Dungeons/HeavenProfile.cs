@@ -77,7 +77,7 @@ public sealed class HeavenProfile : IDungeonProfile
     /// <summary>The Naga of 51-54 casts an interruptible gaze ten seconds before its Baleful Roar.</summary>
     public bool KeepInterrupt => true;
     public int PotionsFreelyFrom => 71;
-    public int PotionForOneFrom => 61;
+    public int HardAloneFrom => 61;
     // What monsters and coffers do drop: Max-Potions, an instant heal.
     public uint InstantPotionItem => 13637;
     public string InstantPotionName => "Max-Potion";

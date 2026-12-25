@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.4", "No more standing around", [
+            new(NoteKind.Fixed, "Tanks from floor 61 no longer stand still for up to 75 seconds until a defensive is back. They wait only when one is 15 seconds away or less."),
+            new(NoteKind.Improved, "EchoAI also looks at the hits you take, how fast the monsters are dying, their next cast and how low your HP has been. It now sees six dangers in ten coming, with the same number of warnings. It still only watches."),
+            new(NoteKind.Changed, "Overlay: EchoAI and what the plugin has learned share one section, EchoAI Learning Model. It says how many dangers EchoAI saw coming, and keeps count across restarts."),
+        ]),
         new("0.1.3", "EchoAI starts watching", [
             new(NoteKind.Added, "EchoAI, the plugin's own model: in every fight the overlay shows how likely your HP is to fall under 30% in the next ten seconds, why, and how its warnings turned out. It runs on your PC and for now only watches. The fight recordings you share train it, and the plan is to let it make decisions; Settings turn sharing off."),
             new(NoteKind.Improved, "With three Petrifications or three Frailties held, one is used on the next group of monsters. Two stay for emergencies."),

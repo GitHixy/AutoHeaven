@@ -210,6 +210,17 @@ public class HeavenPolicyTests
     }
 
     [Theory]
+    [InlineData(35, 1, true)]
+    [InlineData(15, 1, false)]
+    [InlineData(15, 2, true)]
+    public void SafetyWhereTheMapMarksAFakeBeacon(int floor, int held, bool used)
+    {
+        var c = Ctx(floor, (Pomander.Safety, held));
+        c.Palace.FakeExits = true;
+        Assert.Equal(used, Pick(c) == Pomander.Safety);
+    }
+
+    [Theory]
     [InlineData(19, 1, 0.9f, false)]
     [InlineData(19, 2, 0.9f, true)]
     [InlineData(19, 1, 0.5f, true)]

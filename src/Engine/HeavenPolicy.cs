@@ -89,11 +89,11 @@ public static class HeavenPolicy
         // ------------------------------------------------------------ cures
         if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
             return (Pomander.Purity, "Pox");
-        // Floor 99 always has Gloom and two more enchantments (Maygi).
         // Up to 30 the last one is kept from Amnesia too, unless HP runs low.
         if (cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.CureAmnesia
             && (p.Floor > 30 || p.Count(Pomander.Serenity) >= 2 || c.HpRatio < 0.6f))
             return (Pomander.Serenity, "Amnesia: no abilities");
+        // Floor 99 always has Gloom and two more enchantments (Maygi).
         if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Floor == 99 && (c.Gloom || c.BadEnchantment))
             return (Pomander.Serenity, "Floor 99's enchantments");
         // Other bad enchantments, and Gloom from 71, only from a stack of two: the last one is kept for a no-items floor.
@@ -142,6 +142,11 @@ public static class HeavenPolicy
                     return (x, "Deep floor: a spare one for the fights");
         if (title && c.SetLate && Spare(Pomander.Strength) && !Lasts(Pomander.Strength) && p.Count(Pomander.Strength) >= 2)
             return (Pomander.Strength, "Catching up on the set clock");
+
+        // Fake exits are traps too, and a Safety takes them away (Maygi). Over every player's floors, HP fell under 30% on a
+        // quarter of those with a fake, against one in twenty.
+        if (title && !p.IsBossFloor && p.FakeExits && p.Count(Pomander.Safety) >= (p.Floor >= 31 ? 1 : 2) && Fresh(Pomander.Safety))
+            return (Pomander.Safety, "Fake Beacons on this floor: disarm them");
 
         // ------------------------------------------------------------ the hoard
         if (c.HoardSensed && !c.Plan.Caution && Fresh(Pomander.Intuition))

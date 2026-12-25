@@ -229,5 +229,13 @@ public class MagicitePolicyTests
     }
 
     [Fact]
+    public void BeforeABlowUpThatWouldKillUs()
+    {
+        Assert.Equal(0, Slot([Inferno, 0, 0], Fight(54) with { Doomed = true }));
+        Assert.Equal(0, Slot([Elder, 0, 0], Fight(54) with { Doomed = true }));
+        Assert.Null(Slot([Inferno, 0, 0], Fight(54, handled: true) with { Doomed = true }));
+    }
+
+    [Fact]
     public void NotOnceTheWayIsOpen() => Assert.Null(Slot([Inferno, 0, 0], Fight(98, open: true)));
 }

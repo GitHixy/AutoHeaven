@@ -26,6 +26,8 @@ public static class MagicitePolicy
         // Witched, weakened or petrified already: that fight is dealt with.
         if (m.HpRatio < m.EmergencyHp && !m.Handled && !m.RaisingArmed && (slot >= 0 || elder >= 0))
             return (slot >= 0 ? slot : elder, $"HP {m.HpRatio:P0} with {m.Aggro} on us and no second life");
+        // Its kills land 4 to 5 s later, just before the blow-up.
+        if (m.Doomed && !m.Handled && (slot >= 0 || elder >= 0)) return (slot >= 0 ? slot : elder, "one on us is about to blow itself up");
         if (slot < 0 || m.PassageOpen || m.Floor < 71) return null;
         if (m.Aggro >= 2 && m.HpRatio < m.EmergencyHp && !m.Handled) return (slot, $"HP {m.HpRatio:P0} with {m.Aggro} on us");
         if (m.Floor >= 97) return (slot, "97-99: the whole floor at once");

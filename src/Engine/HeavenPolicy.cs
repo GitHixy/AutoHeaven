@@ -139,6 +139,12 @@ public static class HeavenPolicy
             return null;
         }
 
+        // ------------------------------------------------------------ the way out is open, with monsters asleep across it
+        // Pulling them away one by one takes 30 to 70 s. Up to 70 the last one is kept for the hard floors.
+        if (title && p.PassageActive && c.GuardsAhead > 0 && !c.HoardAhead && Fresh(Pomander.Concealment)
+            && (p.Floor >= 71 || p.Count(Pomander.Concealment) >= 2))
+            return (Pomander.Concealment, "monsters asleep on the way out: past them unseen");
+
         // ------------------------------------------------------------ a known killer is close
         if (c.DangerNear && title)
         {

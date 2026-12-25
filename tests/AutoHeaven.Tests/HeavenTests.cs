@@ -234,6 +234,23 @@ public class HeavenPolicyTests
     }
 
     [Theory]
+    [InlineData(62, 2, 2, false, true)]
+    [InlineData(62, 1, 2, false, false)]   // the last one is for the hard floors
+    [InlineData(75, 1, 1, false, true)]
+    [InlineData(75, 1, 0, false, false)]
+    [InlineData(75, 3, 2, true, false)]    // the hoard first
+    public void PastTheGuardsOfTheWayOutUnseen(int floor, int count, int guards, bool hoard, bool used)
+    {
+        var c = Ctx(floor, (Pomander.Concealment, count));
+        c.Palace.PassageProgress = 11;
+        c.GuardsAhead = guards;
+        c.HoardAhead = hoard;
+        Assert.Equal(used, Pick(c) == Pomander.Concealment);
+        c.Palace.PassageProgress = 5;
+        Assert.Null(Pick(c));
+    }
+
+    [Theory]
     [InlineData(45, 1, null)]
     [InlineData(45, 2, Pomander.Safety)]
     [InlineData(62, 1, Pomander.Safety)]

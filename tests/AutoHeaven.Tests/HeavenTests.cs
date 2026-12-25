@@ -192,6 +192,23 @@ public class HeavenPolicyTests
         Assert.Equal(expected, Pick(c));
     }
 
+    [Theory]
+    [InlineData(false, true, 1, 0.9f, true)]
+    [InlineData(true, false, 0, 0.9f, false)]
+    [InlineData(true, true, 1, 0.9f, false)]
+    [InlineData(true, true, 1, 0.5f, true)]
+    [InlineData(true, true, 3, 0.9f, true)]
+    public void TheLastSerenityAgainstAmnesia(bool open, bool fighting, int onUs, float hp, bool used)
+    {
+        var c = Ctx(63, (Pomander.Serenity, 1));
+        c.Amnesia = true;
+        c.InCombat = fighting;
+        c.Aggro = onUs;
+        c.HpRatio = hp;
+        if (open) c.Palace.PassageProgress = 11;
+        Assert.Equal(used, Pick(c) == Pomander.Serenity);
+    }
+
     [Fact]
     public void SerenityOnFloor99EvenIfItsTheLast()
     {

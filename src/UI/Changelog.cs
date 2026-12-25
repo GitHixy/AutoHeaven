@@ -8,6 +8,18 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.5", "Friends, silver and potions", [
+            new(NoteKind.Added, "Komainu, Inugami and Senri: when one is close and the way is safe, the bot walks up to it for its buff. The overlay shows the buff and its time left."),
+            new(NoteKind.Fixed, "Silver coffers are still opened when your aetherpool is full: they can hold magicite."),
+            new(NoteKind.Changed, "Potions are bought between sets whenever fewer than 20 Empyrean Potions are left, in stacks of 20. From floor 71 it buys up to 80."),
+            new(NoteKind.Improved, "Super-Potions are counted and drunk like Max-Potions, high quality included, the strongest first. Empyrean Potions no longer go over a regen that's still running."),
+            new(NoteKind.Improved, "Monsters whose bite leaves Frostbite (72-75) die first when they come in a group."),
+            new(NoteKind.Improved, "Warrior: under Raw Intuition it uses AoE from two monsters up, to heal more."),
+            new(NoteKind.Fixed, "A coffer with a pomander you're full on is left alone on floors where items are blocked. The bot kept trying to use one."),
+            new(NoteKind.Fixed, "After an otter trap the bot can rest again."),
+            new(NoteKind.Fixed, "The hoard counter goes up when the coffer is opened, not when the hoard is found."),
+            new(NoteKind.Changed, "Overlay: EchoAI's danger is a live line of the last minute, with what it's looking at. Food and stat potions are among the buffs."),
+        ]),
         new("0.1.4", "No more standing around", [
             new(NoteKind.Fixed, "Tanks from floor 61 no longer stand still for up to 75 seconds until a defensive is back. They wait only when one is 15 seconds away or less."),
             new(NoteKind.Improved, "EchoAI also looks at the hits you take, how fast the monsters are dying, their next cast and how low your HP has been. It now sees six dangers in ten coming, with the same number of warnings. It still only watches."),

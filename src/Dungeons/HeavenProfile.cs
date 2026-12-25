@@ -84,7 +84,7 @@ public sealed class HeavenProfile : IDungeonProfile
     // Komainu (damage dealt), Inugami (damage taken) and Senri, the "Fat Cat" (regen), each with its Favor.
     public System.Collections.Generic.IReadOnlyDictionary<uint, uint> Auspices { get; } = new System.Collections.Generic.Dictionary<uint, uint>
     {
-        [7396] = 1584, [7397] = 1585, [7398] = 1586,
+        [7396] = AutoPalace.Game.Ids.KomainuFavor, [7397] = AutoPalace.Game.Ids.InugamiFavor, [7398] = AutoPalace.Game.Ids.SenriFavor,
     };
     // Heavenly Shitaibana (67-69): Acid Mist, 5 y around it, lands 11.3 to 12.1 s after a Bloody Caress and again at 13.4.
     // Its poison takes 10% of a tank's HP every 3 s for half a minute.

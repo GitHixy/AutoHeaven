@@ -287,8 +287,16 @@ public class MagicitePolicyTests
     public void ACarefulFloorDoesNotSpendAStoneEarly()
     {
         Assert.Null(Slot([2, 0, 0], Fight(61, hp: 0.6f, raising: false) with { EmergencyHp = 0.65f }));
-        Assert.Equal(0, Slot([2, 0, 0], Fight(61, hp: 0.35f, raising: false) with { EmergencyHp = 0.65f }));
+        Assert.Equal(0, Slot([2, 0, 0], Fight(61, aggro: 2, hp: 0.35f, raising: false) with { EmergencyHp = 0.65f }));
     }
+
+    [Theory]
+    [InlineData(1, 0.35f, false)]
+    [InlineData(1, 0.19f, true)]
+    [InlineData(2, 0.39f, true)]
+    [InlineData(2, 0.41f, false)]
+    public void OneMonsterAloneHasToBringUsLower(int aggro, float hp, bool used)
+        => Assert.Equal(used, Slot([2, 0, 0], Fight(63, aggro: aggro, hp: hp, raising: false)) != null);
 
     [Fact]
     public void TheElderOneWaitsForOnra()

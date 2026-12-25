@@ -78,6 +78,8 @@ public sealed class HeavenProfile : IDungeonProfile
     public bool KeepInterrupt => true;
     public int PotionsFreelyFrom => 71;
     public int HardAloneFrom => 61;
+    // 1-20 hardly raise a pool past +30, and from 61 a coffer that blows up is too much next to those monsters.
+    public (int From, int To) SilverHunt => (31, 60);
     // What monsters and coffers do drop: Max-Potions, an instant heal.
     public uint InstantPotionItem => 13637;
     public string InstantPotionName => "Max-Potion";

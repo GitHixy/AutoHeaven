@@ -145,6 +145,22 @@ public class HeavenPolicyTests
     }
 
     [Theory]
+    [InlineData(Pomander.Petrification, 3, 3, Pomander.Petrification)]
+    [InlineData(Pomander.Petrification, 3, 2, null)]   // two of them are a plain fight
+    [InlineData(Pomander.Petrification, 2, 4, null)]   // two are kept
+    [InlineData(Pomander.Frailty, 3, 2, Pomander.Frailty)]
+    [InlineData(Pomander.Frailty, 3, 1, null)]
+    [InlineData(Pomander.Frailty, 2, 4, null)]
+    public void TheThirdOfAStackIsSpentInAFight(Pomander held, int count, int aggro, Pomander? expected)
+    {
+        var c = Fight(Ctx(45, (held, count)), aggro);
+        c.TankPacks = true;
+        Assert.Equal(expected, Pick(c));
+        c.Palace.PassageProgress = 11;
+        Assert.Null(Pick(c));
+    }
+
+    [Theory]
     [InlineData(70, 1, null)]              // Kenko needs none, 71-80 does
     [InlineData(70, 3, Pomander.Steel)]
     [InlineData(80, 1, Pomander.Steel)]
@@ -169,11 +185,13 @@ public class HeavenPolicyTests
         => Assert.Equal(expected, Pick(Ctx(floor, (Pomander.Steel, count))));
 
     [Theory]
-    [InlineData(11, Pomander.Concealment)]
-    [InlineData(5, null)]
-    public void PastADangerousMonsterUnseenOnceTheWayIsOpen(int progress, Pomander? expected)
+    [InlineData(85, 1, 11, Pomander.Concealment)]
+    [InlineData(85, 1, 5, null)]
+    [InlineData(45, 3, 11, Pomander.Concealment)]
+    [InlineData(45, 2, 11, null)]
+    public void PastADangerousMonsterUnseenOnceTheWayIsOpen(int floor, int count, int progress, Pomander? expected)
     {
-        var c = Ctx(85, (Pomander.Concealment, 1));
+        var c = Ctx(floor, (Pomander.Concealment, count));
         c.DangerNear = true;
         c.Palace.PassageProgress = progress;
         Assert.Equal(expected, Pick(c));

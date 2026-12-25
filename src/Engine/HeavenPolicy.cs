@@ -86,6 +86,17 @@ public static class HeavenPolicy
         if (title && c.InCombat && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && !petrified && Fresh(Pomander.Frailty))
             return (Pomander.Frailty, "the set's clock is running out: Frailty for the kills");
 
+        // The third of a stack waits for nothing: its next coffer can't even be opened. Two stay for the emergencies. Over 401
+        // floors up to 50, no Petrification was used at all.
+        if (title && c.InCombat && !p.IsBossFloor && !p.PassageActive && p.Floor < 71 && !c.AllWitched
+            && c.SinceWitching >= TimeSpan.FromSeconds(25) && c.SincePetrification >= TimeSpan.FromSeconds(25))
+        {
+            if (c.Aggro >= 3 && p.Count(Pomander.Petrification) >= 3 && Fresh(Pomander.Petrification))
+                return (Pomander.Petrification, $"{c.Aggro} on us and three in the bag: a hit each");
+            if (c.Aggro >= 2 && p.Count(Pomander.Frailty) >= 3 && Fresh(Pomander.Frailty))
+                return (Pomander.Frailty, $"{c.Aggro} on us and three in the bag: weaken the floor");
+        }
+
         // ------------------------------------------------------------ cures
         if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
             return (Pomander.Purity, "Pox");
@@ -123,7 +134,7 @@ public static class HeavenPolicy
         if (c.DangerNear && title)
         {
             // The way is open: past it unseen.
-            if (p.Floor >= 71 && p.PassageActive && Fresh(Pomander.Concealment))
+            if (p.PassageActive && Fresh(Pomander.Concealment) && (p.Floor >= 71 || p.Count(Pomander.Concealment) >= 3))
                 return (Pomander.Concealment, "Dangerous monster on the way out: past it unseen");
             if (!c.DangerBuffsDone)
             {

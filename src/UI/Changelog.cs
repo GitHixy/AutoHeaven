@@ -8,6 +8,17 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.2", "Amnesia", [
+            new(NoteKind.Fixed, "Amnesia: Serenity is used in a fight too. With the exit open the last one is kept for a later floor."),
+            new(NoteKind.Fixed, "With no second life ready, a stone waits for 40% HP. On hard floors it went at 65% with one monster on us."),
+            new(NoteKind.Fixed, "Backing away from a pull no longer walks over a known trap."),
+            new(NoteKind.Fixed, "A tank's invulnerability is no longer spent on casts that never did any damage."),
+            new(NoteKind.Fixed, "Heavenly Ichijama is left alone while something else is on us."),
+            new(NoteKind.Added, "Heavenly Shitaibana (67-69): away from it when its poison mist is due. It has no cast to see."),
+            new(NoteKind.Improved, "In a set we don't know yet a tank pulls no more at once than in the one before."),
+            new(NoteKind.Improved, "Time is kept for a boss we haven't met yet."),
+            new(NoteKind.Improved, "Coffers left for the traps around them are tried again after a Safety or a Sight."),
+        ]),
         new("0.1.1", "Two Nagas", [
             new(NoteKind.Fixed, "With two Nagas in the fight (51-54) the interrupt was never used on Baleful Roar."),
             new(NoteKind.Improved, "Silver coffers on 31-60: a few seconds of rest when only HP is missing, and a long floor no longer rules them out while the set has time."),

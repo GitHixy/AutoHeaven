@@ -12,6 +12,9 @@ namespace AutoPalace.Engine;
 /// </summary>
 public static class HeavenPolicy
 {
+    /// <summary>A Petrification for an emergency. One monster alone hardly ever kills us above this much HP.</summary>
+    private static bool WorthStone(PomanderContext c) => c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < 0.3f);
+
     public static (Pomander Pomander, string Why)? Decide(PomanderContext c)
     {
         var p = c.Palace;
@@ -65,14 +68,14 @@ public static class HeavenPolicy
             // Stone for 30 s: nothing hits us any more.
             if (c.SincePetrification < TimeSpan.FromSeconds(25) && !p.IsBossFloor) return null;
             // From 51 two of them take a third of our HP in the time a Steel and a Frailty need: what ends the fight goes first.
-            if (p.Floor >= 51 && !p.IsBossFloor && !c.AllWitched && Fresh(Pomander.Petrification) && (c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < 0.3f)))
+            if (p.Floor >= 51 && !p.IsBossFloor && !c.AllWitched && Fresh(Pomander.Petrification) && WorthStone(c))
                 return (Pomander.Petrification, $"HP {c.HpRatio:P0} with {c.Aggro} on us: turn them to stone");
             if (!c.AllWitched && (p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
                 return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");
             if (!p.IsBossFloor && !c.AllWitched && c.Aggro >= 1)
             {
                 if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"HP {c.HpRatio:P0}: weaken them");
-                if (Fresh(Pomander.Petrification) && (c.Aggro >= 2 || c.HpRatio < 0.4f))
+                if (Fresh(Pomander.Petrification) && WorthStone(c))
                     return (Pomander.Petrification, $"HP {c.HpRatio:P0} with {c.Aggro} on us: turn them to stone");
             }
         }

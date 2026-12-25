@@ -136,6 +136,17 @@ public class HeavenPolicyTests
         Assert.Null(Pick(c));
     }
 
+    [Theory]
+    [InlineData(45, 0.35f, false)]
+    [InlineData(64, 0.35f, false)]
+    [InlineData(45, 0.25f, true)]
+    public void PetrificationForOneMonsterWaitsForRealDanger(int floor, float hp, bool used)
+    {
+        var c = Fight(Ctx(floor, (Pomander.Petrification, 1)), 1);
+        c.HpRatio = hp;
+        Assert.Equal(used, Pick(c) == Pomander.Petrification);
+    }
+
     [Fact]
     public void NoPetrificationForKillsOnceTheWayIsOpen()
     {

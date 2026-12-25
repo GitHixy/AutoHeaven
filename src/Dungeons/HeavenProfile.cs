@@ -106,10 +106,10 @@ public sealed class HeavenProfile : IDungeonProfile
     public string StoneWord => "magicite";
     public (string Name, string What) Stone(byte stone) => stone switch
     {
-        1 => ("Inferno Magicite", "kills every monster on the floor"),
-        2 => ("Crag Magicite", "kills every monster on the floor"),
-        3 => ("Vortex Magicite", "kills every monster on the floor"),
-        4 => ("Elder Magicite", "ends a boss outright"),
+        1 => ("Inferno", "kills every monster on the floor"),
+        2 => ("Crag", "kills every monster on the floor"),
+        3 => ("Vortex", "kills every monster on the floor"),
+        4 => ("Elder", "ends a boss outright"),
         _ => ($"Magicite {stone}", "kills every monster on the floor"),
     };
 

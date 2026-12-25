@@ -74,6 +74,8 @@ public sealed class HeavenProfile : IDungeonProfile
     // Twenty for one potsherd: bought like Eureka Orthos's, but the last thirty floors want one running in every fight.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
+    /// <summary>The Naga of 51-54 casts an interruptible gaze ten seconds before its Baleful Roar.</summary>
+    public bool KeepInterrupt => true;
     public int PotionsFreelyFrom => 71;
     // What monsters and coffers do drop: Max-Potions, an instant heal.
     public uint InstantPotionItem => 13637;

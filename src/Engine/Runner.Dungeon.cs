@@ -34,7 +34,5 @@ public sealed unsafe partial class Runner
 
     private partial (int Slot, string Why)? DecideStone(StoneMoment m) => MagicitePolicy.Decide(Snap.Stones, m);
 
-    private static partial string StoneName(byte stone) => MagicitePolicy.Name(stone);
-
     private partial void ResetDungeonFloor() { }
 }

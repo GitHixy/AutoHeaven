@@ -8,10 +8,6 @@ public static class MagicitePolicy
 {
     public const byte Elder = 4;
 
-    private static readonly string[] Names = ["", "Inferno Magicite", "Crag Magicite", "Vortex Magicite", "Elder Magicite"];
-
-    public static string Name(byte stone) => stone < Names.Length ? Names[stone] : $"magicite {stone}";
-
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which magicite each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)

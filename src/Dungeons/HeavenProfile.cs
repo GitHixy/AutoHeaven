@@ -103,6 +103,16 @@ public sealed class HeavenProfile : IDungeonProfile
 
     public string ItemName(Pomander item) => item == Pomander.None ? "none" : $"Pomander of {item}";
 
+    public string StoneWord => "magicite";
+    public (string Name, string What) Stone(byte stone) => stone switch
+    {
+        1 => ("Inferno Magicite", "kills every monster on the floor"),
+        2 => ("Crag Magicite", "kills every monster on the floor"),
+        3 => ("Vortex Magicite", "kills every monster on the floor"),
+        4 => ("Elder Magicite", "ends a boss outright"),
+        _ => ($"Magicite {stone}", "kills every monster on the floor"),
+    };
+
     public (int Floor, string Name)[] Bosses { get; } =
     [
         (10, "Mojabune"), (20, "Beccho"), (30, "Hiruko"), (40, "Bhima"), (50, "Gozu"),

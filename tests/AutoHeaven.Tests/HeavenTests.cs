@@ -122,6 +122,20 @@ public class HeavenPolicyTests
         Assert.Equal(expected, Pick(c));
     }
 
+    [Theory]
+    [InlineData(61, 2, 0.34f, Pomander.Petrification)]
+    [InlineData(61, 1, 0.34f, Pomander.Steel)]
+    [InlineData(61, 1, 0.25f, Pomander.Petrification)]
+    [InlineData(45, 2, 0.34f, Pomander.Steel)]
+    public void LowOnTheHardFloorsStoneComesBeforeSteel(int floor, int aggro, float hp, Pomander expected)
+    {
+        var c = Fight(Ctx(floor, (Pomander.Petrification, 1), (Pomander.Steel, 2), (Pomander.Frailty, 1)), aggro);
+        c.HpRatio = hp;
+        Assert.Equal(expected, Pick(c));
+        c.SincePetrification = TimeSpan.FromSeconds(3);
+        Assert.Null(Pick(c));
+    }
+
     [Fact]
     public void NoPetrificationForKillsOnceTheWayIsOpen()
     {

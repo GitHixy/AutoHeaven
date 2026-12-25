@@ -47,8 +47,8 @@ public static class HeavenPolicy
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor)
         {
             if (WitchingReady()) return (Pomander.Witching, $"{c.Aggro} enemies on us");
-            // One answer per pack: what's on us is witched already.
-            if (c.SinceWitching >= TimeSpan.FromSeconds(25))
+            // One answer per pack: what's on us is witched or stone already.
+            if (c.SinceWitching >= TimeSpan.FromSeconds(25) && c.SincePetrification >= TimeSpan.FromSeconds(25))
             {
                 if (Fresh(Pomander.Petrification)) return (Pomander.Petrification, $"{c.Aggro} enemies on us and no Witching: Petrification");
                 if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"{c.Aggro} enemies on us and no Witching: Frailty");
@@ -62,6 +62,11 @@ public static class HeavenPolicy
                 return (Pomander.Raising, $"HP {c.HpRatio:P0}: a second life now");
             if (c.Aggro >= 2 && WitchingReady() && !p.IsBossFloor)
                 return (Pomander.Witching, $"HP {c.HpRatio:P0} with {c.Aggro} enemies on us");
+            // Stone for 30 s: nothing hits us any more.
+            if (c.SincePetrification < TimeSpan.FromSeconds(25) && !p.IsBossFloor) return null;
+            // From 51 two of them take a third of our HP in the time a Steel and a Frailty need: what ends the fight goes first.
+            if (p.Floor >= 51 && !p.IsBossFloor && !c.AllWitched && Fresh(Pomander.Petrification) && (c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < 0.3f)))
+                return (Pomander.Petrification, $"HP {c.HpRatio:P0} with {c.Aggro} on us: turn them to stone");
             if (!c.AllWitched && (p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
                 return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");
             if (!p.IsBossFloor && !c.AllWitched && c.Aggro >= 1)

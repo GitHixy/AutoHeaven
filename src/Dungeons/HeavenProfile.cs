@@ -57,6 +57,8 @@ public sealed class HeavenProfile : IDungeonProfile
     // Fitted on the corridors between rooms: 64 or 56 y east-west depending on the set, 56 north-south.
     public Vector2 RoomPitch => new(60f, 56f);
     public uint BossExitObject => 2009506; // Beacon of Return
+    // The dungeon's last floor is one way down to the exit.
+    public Vector3 LastFloorEnd => new(0f, 600.1f, -22.2f);
     public uint LobbyExitObject => 2009523;
     public uint SilverCoffer => 2007357;
     public uint GoldCoffer => 2007358;
@@ -68,7 +70,7 @@ public sealed class HeavenProfile : IDungeonProfile
     public uint PotionItem => 23163;
     public string PotionName => "Empyrean Potion";
     // The Confederate custodian runs the exchange from a talk script: its shop has no name of its own.
-    public string PotionMenuEntry => "Empyrean Potsherd";
+    public string PotionMenuEntry => "Exchange artifacts";
     // Twenty for one potsherd: bought like Eureka Orthos's, but the last thirty floors want one running in every fight.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;

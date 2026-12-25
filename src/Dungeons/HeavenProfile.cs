@@ -75,9 +75,9 @@ public sealed class HeavenProfile : IDungeonProfile
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 60);
     public bool PotionsDrop => false;
     public int PotionsFreelyFrom => 71;
-    // What the coffers do hold: Super-Potions, an instant heal.
-    public uint InstantPotionItem => 23167;
-    public string InstantPotionName => "Super-Potion";
+    // What monsters and coffers do drop: Max-Potions, an instant heal.
+    public uint InstantPotionItem => 13637;
+    public string InstantPotionName => "Max-Potion";
 
     // DeepDungeon row 2's sixteen slots: the Palace's without its transformations, and three of its own.
     public Pomander[] Items { get; } =

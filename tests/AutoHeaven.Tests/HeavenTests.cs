@@ -110,26 +110,29 @@ public class HeavenPolicyTests
     }
 
     [Theory]
-    [InlineData(75, 1, false, null)]                    // the last one waits for 97-99
-    [InlineData(75, 2, false, Pomander.Petrification)]
-    [InlineData(75, 1, true, Pomander.Petrification)]   // the hour is running out
-    [InlineData(65, 3, false, null)]
-    [InlineData(98, 1, false, Pomander.Petrification)]
-    public void PetrificationForTheKills(int floor, int count, bool late, Pomander? expected)
+    [InlineData(75, 1, 4, false, null)]                    // the last one waits for 97-99
+    [InlineData(75, 2, 4, false, Pomander.Petrification)]
+    [InlineData(75, 2, 3, false, null)]                    // too few to be worth it
+    [InlineData(75, 1, 2, true, Pomander.Petrification)]   // the hour is running out
+    [InlineData(65, 2, 4, false, Pomander.Petrification)]
+    [InlineData(45, 2, 4, false, null)]
+    [InlineData(98, 1, 2, false, Pomander.Petrification)]
+    public void PetrificationForTheKills(int floor, int count, int near, bool late, Pomander? expected)
     {
-        var c = Fight(Ctx(floor, (Pomander.Petrification, count)), 1, near: 3);
+        var c = Fight(Ctx(floor, (Pomander.Petrification, count)), 1, near: near);
         c.RageForTime = late;
         Assert.Equal(expected, Pick(c));
     }
 
     [Theory]
-    [InlineData(61, 2, 0.34f, Pomander.Petrification)]
-    [InlineData(61, 1, 0.34f, Pomander.Steel)]
-    [InlineData(61, 1, 0.25f, Pomander.Petrification)]
-    [InlineData(45, 2, 0.34f, Pomander.Steel)]
-    public void LowOnTheHardFloorsStoneComesBeforeSteel(int floor, int aggro, float hp, Pomander expected)
+    [InlineData(61, 2, 4, 0.34f, Pomander.Petrification)]
+    [InlineData(61, 2, 2, 0.34f, Pomander.Steel)]
+    [InlineData(61, 2, 2, 0.25f, Pomander.Petrification)]
+    [InlineData(61, 1, 4, 0.25f, Pomander.Steel)]
+    [InlineData(45, 2, 4, 0.34f, Pomander.Steel)]
+    public void LowOnTheHardFloorsStoneComesBeforeSteel(int floor, int aggro, int near, float hp, Pomander expected)
     {
-        var c = Fight(Ctx(floor, (Pomander.Petrification, 1), (Pomander.Steel, 2), (Pomander.Frailty, 1)), aggro);
+        var c = Fight(Ctx(floor, (Pomander.Petrification, 1), (Pomander.Steel, 2), (Pomander.Frailty, 1)), aggro, near: near);
         c.HpRatio = hp;
         Assert.Equal(expected, Pick(c));
         c.SincePetrification = TimeSpan.FromSeconds(3);
@@ -146,6 +149,28 @@ public class HeavenPolicyTests
         c.HpRatio = hp;
         Assert.Equal(used, Pick(c) == Pomander.Petrification);
     }
+
+    [Fact]
+    public void ManyNearAreWorthMoreThanAWitching()
+    {
+        var c = Fight(Ctx(55, (Pomander.Witching, 1), (Pomander.Petrification, 1)), 3, near: 5);
+        Assert.Equal(Pomander.Petrification, Pick(c));
+        c.SincePetrification = TimeSpan.FromSeconds(3);
+        c.UsedThisFloor.Add(Pomander.Petrification);
+        Assert.Null(Pick(c));
+        c.SincePetrification = TimeSpan.MaxValue;
+        c.UsedThisFloor.Clear();
+        c.Palace.PassageProgress = 11;
+        Assert.Equal(Pomander.Witching, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(20, 20, true)]
+    [InlineData(80, 20, true)]
+    [InlineData(80, 8, false)]
+    [InlineData(20, 1, false)]
+    public void StoneMonstersWeReachInTime(float distance, double left, bool reached)
+        => Assert.Equal(reached, StoneRule.InTime(distance, 20f, left));
 
     [Fact]
     public void NoPetrificationForKillsOnceTheWayIsOpen()

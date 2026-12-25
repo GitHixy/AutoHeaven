@@ -12,8 +12,8 @@ namespace AutoPalace.Engine;
 /// </summary>
 public static class HeavenPolicy
 {
-    /// <summary>A Petrification for an emergency. One monster alone hardly ever kills us above this much HP.</summary>
-    private static bool WorthStone(PomanderContext c) => c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < 0.3f);
+    /// <summary>Under this much HP a Petrification saves the fight, however few monsters it's for.</summary>
+    private const float LastWayOut = 0.3f;
 
     public static (Pomander Pomander, string Why)? Decide(PomanderContext c)
     {
@@ -47,13 +47,18 @@ public static class HeavenPolicy
         // ------------------------------------------------------------ big pulls
         var bigPull = c.TankPacks ? c.Aggro >= 5 || (c.Aggro >= 4 && c.HpRatio < 0.5f) || (c.Aggro >= 3 && c.HpRatio < 0.4f) : c.Aggro >= 3;
         var petrified = c.UsedThisFloor.Contains(Pomander.Petrification);
+        // Many monsters and the way still closed: a hit each for the kills it wants (StoneRule).
+        var crowd = !p.PassageActive && c.MonstersNear >= StoneRule.Crowd;
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor)
         {
-            if (WitchingReady()) return (Pomander.Witching, $"{c.Aggro} enemies on us");
             // One answer per pack: what's on us is witched or stone already.
-            if (c.SinceWitching >= TimeSpan.FromSeconds(25) && c.SincePetrification >= TimeSpan.FromSeconds(25))
+            var unanswered = c.SinceWitching >= TimeSpan.FromSeconds(25) && c.SincePetrification >= TimeSpan.FromSeconds(25);
+            if (unanswered && crowd && Fresh(Pomander.Petrification))
+                return (Pomander.Petrification, $"{c.Aggro} on us and {c.MonstersNear} near: a hit each");
+            if (WitchingReady() && c.SincePetrification >= TimeSpan.FromSeconds(StoneRule.Lasts)) return (Pomander.Witching, $"{c.Aggro} enemies on us");
+            if (unanswered)
             {
-                if (Fresh(Pomander.Petrification)) return (Pomander.Petrification, $"{c.Aggro} enemies on us and no Witching: Petrification");
+                if (Fresh(Pomander.Petrification) && !p.PassageActive) return (Pomander.Petrification, $"{c.Aggro} enemies on us and no Witching: Petrification");
                 if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"{c.Aggro} enemies on us and no Witching: Frailty");
             }
         }
@@ -63,27 +68,28 @@ public static class HeavenPolicy
         {
             if (title && !c.RaisingArmed && Has(Pomander.Raising))
                 return (Pomander.Raising, $"HP {c.HpRatio:P0}: a second life now");
+            // Stone: nothing hits us any more.
+            if (c.SincePetrification < TimeSpan.FromSeconds(StoneRule.Lasts) && !p.IsBossFloor) return null;
             if (c.Aggro >= 2 && WitchingReady() && !p.IsBossFloor)
                 return (Pomander.Witching, $"HP {c.HpRatio:P0} with {c.Aggro} enemies on us");
-            // Stone for 30 s: nothing hits us any more.
-            if (c.SincePetrification < TimeSpan.FromSeconds(25) && !p.IsBossFloor) return null;
             // From 51 two of them take a third of our HP in the time a Steel and a Frailty need: what ends the fight goes first.
-            if (p.Floor >= 51 && !p.IsBossFloor && !c.AllWitched && Fresh(Pomander.Petrification) && WorthStone(c))
+            if (p.Floor >= 51 && !p.IsBossFloor && !c.AllWitched && Fresh(Pomander.Petrification) && c.Aggro >= 2 && (crowd || c.HpRatio < LastWayOut))
                 return (Pomander.Petrification, $"HP {c.HpRatio:P0} with {c.Aggro} on us: turn them to stone");
             if (!c.AllWitched && (p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
                 return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");
             if (!p.IsBossFloor && !c.AllWitched && c.Aggro >= 1)
             {
                 if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"HP {c.HpRatio:P0}: weaken them");
-                if (Fresh(Pomander.Petrification) && WorthStone(c))
+                if (Fresh(Pomander.Petrification) && c.HpRatio < LastWayOut)
                     return (Pomander.Petrification, $"HP {c.HpRatio:P0} with {c.Aggro} on us: turn them to stone");
             }
         }
 
-        // The kills the Beacon still wants, a hit each: on 97-99, the hardest floors, any Petrification; from 71 a spare one
-        // or whenever the set runs out of time.
-        if (title && c.InCombat && !p.IsBossFloor && !p.PassageActive && p.Floor >= 71 && c.Aggro >= 1 && c.MonstersNear >= 2
-            && Fresh(Pomander.Petrification) && (p.Floor >= 97 || p.Count(Pomander.Petrification) >= 2 || c.RageForTime))
+        // The kills the Beacon still wants, a hit each: on 97-99, the hardest floors, any Petrification, and from 71 whenever
+        // the set runs out of time. A spare one from 51, with many near.
+        if (title && c.InCombat && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && c.MonstersNear >= 2 && !c.AllWitched
+            && Fresh(Pomander.Petrification) && (p.Floor >= 97 || (p.Floor >= 71 && c.RageForTime)
+                                                 || (p.Floor >= 51 && crowd && p.Count(Pomander.Petrification) >= 2)))
             return (Pomander.Petrification, p.Floor >= 97 ? "97-99: every monster to stone" : "the kills in a hit each");
         // Behind the clock: 30% more damage taken by everything on the floor.
         if (title && c.InCombat && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && !petrified && Fresh(Pomander.Frailty))

@@ -108,9 +108,9 @@ public static class HeavenPolicy
         if (p.IsBossFloor)
         {
             if (c.BossEngaged || c.BossBuffsDone || p.Floor == 100) return null;
-            // Up to 50 they come back faster than they go; Kenko (70) needs none and 71-80 wants them all; the last two
-            // bosses get everything.
-            bool ForBoss(Pomander x) => Fresh(x) && !Lasts(x) && (p.Floor is <= 50 or >= 80 || p.Count(x) >= 3);
+            // Up to 30 they come back faster than they go. The bosses of 40 and 50 are easy without, and 51-70 wants them
+            // all: only from a full stack. Kenko (70) needs none; the last two bosses get everything.
+            bool ForBoss(Pomander x) => Fresh(x) && !Lasts(x) && (p.Floor is <= 30 or >= 80 || p.Count(x) >= 3);
             if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Steel)) return (Pomander.Steel, "Boss ahead");
             if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Strength)) return (Pomander.Strength, "Boss ahead");
             return null;

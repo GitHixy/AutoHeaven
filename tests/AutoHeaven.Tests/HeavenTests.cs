@@ -149,6 +149,9 @@ public class HeavenPolicyTests
     [InlineData(70, 3, Pomander.Steel)]
     [InlineData(80, 1, Pomander.Steel)]
     [InlineData(30, 1, Pomander.Steel)]
+    [InlineData(50, 2, null)]              // kept for 51-70
+    [InlineData(50, 3, Pomander.Steel)]
+    [InlineData(60, 2, null)]
     [InlineData(100, 3, null)]             // no boss there
     public void SteelForTheBoss(int floor, int count, Pomander? expected)
     {

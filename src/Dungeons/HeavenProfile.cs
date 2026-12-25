@@ -80,6 +80,12 @@ public sealed class HeavenProfile : IDungeonProfile
     public int HardAloneFrom => 61;
     // 1-20 hardly raise a pool past +30, and from 61 a coffer that blows up is too much next to those monsters.
     public (int From, int To) SilverHunt => (31, 60);
+    public bool SilverHoldsStones => true;
+    // Komainu (damage dealt), Inugami (damage taken) and Senri, the "Fat Cat" (regen), each with its Favor.
+    public System.Collections.Generic.IReadOnlyDictionary<uint, uint> Auspices { get; } = new System.Collections.Generic.Dictionary<uint, uint>
+    {
+        [7396] = 1584, [7397] = 1585, [7398] = 1586,
+    };
     // Heavenly Shitaibana (67-69): Acid Mist, 5 y around it, lands 11.3 to 12.1 s after a Bloody Caress and again at 13.4.
     // Its poison takes 10% of a tank's HP every 3 s for half a minute.
     public System.Collections.Generic.IReadOnlyList<AutoPalace.Engine.TimedBlast> TimedBlasts { get; } = [new(7346, 12413, 9.7f, 13.7f, 7.5f, 560)];

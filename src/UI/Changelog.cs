@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.7", "Hit from across the room", [
+            new(NoteKind.Fixed, "Between fights the bot stood still under an attack cast on it from afar. On floor 71 a Heavenly Ichijama killed it that way while it rested. Now it steps out at once, on every job."),
+            new(NoteKind.Improved, "Magicite is kept for real trouble: under 20% HP with one monster on us, under 40% with two or more."),
+            new(NoteKind.Improved, "Petrification is used on crowds, not to escape one or two monsters. While they're stone the bot goes from one to the next instead of resting."),
+            new(NoteKind.Improved, "Concealment gets you past monsters guarding an open exit, without a fight."),
+            new(NoteKind.Improved, "Floors without natural regen: the regen potion is used under 60% HP between fights, and jobs other than tanks pull pairs apart."),
+            new(NoteKind.Improved, "Standing in two attacks at once, the bot steps out sooner."),
+        ]),
         new("0.1.6", "The hoard and its coffer", [
             new(NoteKind.Improved, "The Accursed Hoard's coffer is opened as soon as it's dug up, before anything else on the floor."),
             new(NoteKind.Fixed, "The hoard counter goes up when that coffer is opened. In 0.1.5 it could stay where it was."),

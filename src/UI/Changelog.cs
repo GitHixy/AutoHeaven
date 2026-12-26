@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.17", "Idle hands", [
+            new(NoteKind.Fixed, "Warrior, on bosses: out of reach under Inner Release it stood there doing nothing. It now throws its axe until it's back in. Reported by a player."),
+            new(NoteKind.Fixed, "A walk to the next room could end right on a known trap: it now ends clear of them. Reported by a player."),
+            new(NoteKind.Improved, "Two attacks at once: the narrow safe place between them is found sooner."),
+            new(NoteKind.Improved, "Floors 61-70: potions go in sooner, as from 71, as long as enough are left for the set."),
+        ]),
         new("0.1.16", "Out of the way, on the move", [
             new(NoteKind.Fixed, "Two attacks at once: it stays clear of the first until it lands, then of the second."),
             new(NoteKind.Fixed, "Thrown by a knockback while leaving an area: it picks a new way out from where it lands."),

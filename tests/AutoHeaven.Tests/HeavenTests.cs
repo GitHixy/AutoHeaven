@@ -102,6 +102,16 @@ public class HeavenPolicyTests
         Assert.Equal(expected, Pick(c));
     }
 
+    [Theory]
+    [InlineData(35, 2, null)]
+    [InlineData(35, 3, Pomander.Raising)]
+    [InlineData(51, 1, Pomander.Raising)]
+    public void Two_raisings_wait_for_the_deep_floors(int floor, int held, Pomander? expected)
+        => Assert.Equal(expected, Pick(Ctx(floor, (Pomander.Raising, held))));
+
+    [Fact]
+    public void Low_hp_still_arms_one_early() => Assert.Equal(Pomander.Raising, Pick(Fight(Ctx(35, (Pomander.Raising, 1)), 1, hp: 0.3f)));
+
     [Fact]
     public void EmptyBagGivesNothing() => Assert.Null(Pick(Ctx(15)));
 
@@ -308,7 +318,8 @@ public class HeavenPolicyTests
     [InlineData(19, 1, 0.9f, false)]
     [InlineData(19, 2, 0.9f, true)]
     [InlineData(19, 1, 0.5f, true)]
-    [InlineData(31, 1, 0.9f, true)]
+    [InlineData(31, 1, 0.9f, false)]
+    [InlineData(51, 1, 0.9f, true)]
     public void AmnesiaOnAnEarlyFloorLeavesTheLastSerenity(int floor, int held, float hp, bool used)
     {
         var c = Ctx(floor, (Pomander.Serenity, held));

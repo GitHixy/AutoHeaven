@@ -25,9 +25,9 @@ public static class HeavenPolicy
         bool Fresh(Pomander x) => Has(x) && !c.UsedThisFloor.Contains(x);
         var title = c.Kind == RunKind.Title;
 
-        // No items: Serenity is the only way out. Up to 30 the potions are hardly needed and the last one is kept.
+        // No items: Serenity is the only way out. Up to 50 the potions are hardly needed and the last one is kept.
         if (c.ItemPenalty)
-            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 30 || p.Count(Pomander.Serenity) >= 2)
+            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 50 || p.Count(Pomander.Serenity) >= 2)
                 ? (Pomander.Serenity, "No items on this floor") : null;
         // Steel and Strength carry over floors: a new one while the last has more than two minutes left wastes it.
         bool Lasts(Pomander x) => x switch
@@ -109,9 +109,9 @@ public static class HeavenPolicy
         // ------------------------------------------------------------ cures
         if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
             return (Pomander.Purity, "Pox");
-        // Up to 30 the last one is kept from Amnesia too, unless HP runs low.
+        // Up to 50 the last one is kept from Amnesia too, unless HP runs low.
         if (cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.CureAmnesia
-            && (p.Floor > 30 || p.Count(Pomander.Serenity) >= 2 || c.HpRatio < 0.6f))
+            && (p.Floor > 50 || p.Count(Pomander.Serenity) >= 2 || c.HpRatio < 0.6f))
             return (Pomander.Serenity, "Amnesia: no abilities");
         // Floor 99 always has Gloom and two more enchantments (Maygi).
         if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Floor == 99 && (c.Gloom || c.BadEnchantment))
@@ -123,8 +123,10 @@ public static class HeavenPolicy
 
         if (c.InCombat) return null;
 
-        // Keep a Raising on us all the time: it stays until a KO uses it or the set ends.
-        if (title && !c.RaisingArmed && Fresh(Pomander.Raising))
+        // Keep a Raising on us all the time: it stays until a KO uses it or the set ends. Up to 50 two wait for the deep
+        // floors: over every player's floors 78 were armed there for 2 deaths in 1,991, and 18 below for 27 in 539. Low HP
+        // still arms one anywhere.
+        if (title && !c.RaisingArmed && Fresh(Pomander.Raising) && (p.Floor > 50 || p.Count(Pomander.Raising) >= 3))
             return (Pomander.Raising, "A second life ready");
 
         // ------------------------------------------------------------ boss floor, before the pull

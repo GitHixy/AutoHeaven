@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.11", "Safer bosses", [
+            new(NoteKind.Fixed, "Bosses: tanks and melee no longer hold on to the boss for too long before moving to safety."),
+            new(NoteKind.Improved, "Getting behind a monster no longer leads into another one's attack."),
+            new(NoteKind.Fixed, "Circles that fall on the ground are left by their own middle, not the caster's."),
+            new(NoteKind.Fixed, "The ally called by a magicite is no longer counted as a monster, and nothing is learned from its spells."),
+        ]),
         new("0.1.10", "Better dodges, safer tanks", [
             new(NoteKind.Improved, "Tanks pull smaller packs from floor 61, where monsters hit much harder."),
             new(NoteKind.Improved, "Regeneration potions from floor 71 are only used when the fight hurts."),

@@ -81,6 +81,8 @@ public sealed class HeavenProfile : IDungeonProfile
     // 1-20 hardly raise a pool past +30, and from 61 a coffer that blows up is too much next to those monsters.
     public (int From, int To) SilverHunt => (31, 60);
     public bool SilverHoldsStones => true;
+    // Ifrit, Garuda, Titan and Odin, out of the magicites.
+    public uint[] Allies { get; } = [1185, 1644, 1801, 887];
     // Komainu (damage dealt), Inugami (damage taken) and Senri, the "Fat Cat" (regen), each with its Favor.
     public System.Collections.Generic.IReadOnlyDictionary<uint, uint> Auspices { get; } = new System.Collections.Generic.Dictionary<uint, uint>
     {

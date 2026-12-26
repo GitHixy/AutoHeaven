@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.12", "Traps and blame", [
+            new(NoteKind.Fixed, "The HP you lose when a trap's transformation wears off is no longer blamed on a monster."),
+        ]),
         new("0.1.11", "Safer bosses", [
             new(NoteKind.Fixed, "Bosses: tanks and melee no longer hold on to the boss for too long before moving to safety."),
             new(NoteKind.Improved, "Getting behind a monster no longer leads into another one's attack."),

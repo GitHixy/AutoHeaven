@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.8", "Tell us what went wrong", [
+            new(NoteKind.Added, "\"Report a bug\", in the overlay and in Diagnostics: tell us what went wrong without leaving the game. The plugin's log goes with it unless you leave it out, without your character's name. Every report is read."),
+            new(NoteKind.Fixed, "A coffer with a pomander you have three of: the bot uses one and opens it again to be back at three. It sometimes tried again too early and lost one."),
+            new(NoteKind.Fixed, "Changing the save slot while at the entrance counts at once. If the game refuses a slot four times in a row, the bot stops and says so."),
+            new(NoteKind.Improved, "Tomestones: if Knightshopper hasn't been told to buy for this plugin, the settings and the start of a run say so and show where to allow it."),
+        ]),
         new("0.1.7", "Hit from across the room", [
             new(NoteKind.Fixed, "Between fights the bot stood still under an attack cast on it from afar. On floor 71 a Heavenly Ichijama killed it that way while it rested. Now it steps out at once, on every job."),
             new(NoteKind.Improved, "Magicite is kept for real trouble: under 20% HP with one monster on us, under 40% with two or more."),

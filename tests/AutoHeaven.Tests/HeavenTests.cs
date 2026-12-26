@@ -89,6 +89,19 @@ public class HeavenPolicyTests
 
     private static Pomander? Pick(PomanderContext c) => HeavenPolicy.Decide(c)?.Pomander;
 
+    [Theory]
+    [InlineData(45, 2, false, null)]
+    [InlineData(45, 2, true, Pomander.Flight)]
+    [InlineData(45, 3, false, Pomander.Flight)]
+    [InlineData(71, 1, false, Pomander.Flight)]
+    public void Two_flights_wait_for_the_deep_floors(int floor, int held, bool late, Pomander? expected)
+    {
+        var c = Ctx(floor, (Pomander.Flight, held));
+        c.FloorStartDone = false;
+        c.SetLate = late;
+        Assert.Equal(expected, Pick(c));
+    }
+
     [Fact]
     public void EmptyBagGivesNothing() => Assert.Null(Pick(Ctx(15)));
 

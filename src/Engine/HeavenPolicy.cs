@@ -201,8 +201,9 @@ public static class HeavenPolicy
         // Maygi: not past the seventh floor of a set, and not where every second counts.
         if (p.Floor < 71 && p.Floor % 10 is >= 1 and <= 7 && p.Count(Pomander.Intuition) >= 2 && fresh(Pomander.Intuition))
             return (Pomander.Intuition, "Look for the Accursed Hoard (a spare Intuition)");
-        // The next floor holds a boss, or nothing at all.
-        if (!lastOfSet && fresh(Pomander.Flight) && (p.Floor >= 70 || p.Count(Pomander.Flight) >= 2))
+        // The next floor holds a boss, or nothing at all. A deep floor is shortened by two minutes, a high one by twenty
+        // seconds: two wait for the deep ones.
+        if (!lastOfSet && fresh(Pomander.Flight) && (p.Floor >= 70 || p.Count(Pomander.Flight) >= 3 || c.SetLate))
             return (Pomander.Flight, "Fewer monsters on the next floor");
         if (c.UsedThisFloor.Contains(Pomander.Fortune) || c.UsedThisFloor.Contains(Pomander.Affluence)) return null;
         // Affluence and Flight together only fill the next floor for nothing: from 91 the coffers aren't worth it.

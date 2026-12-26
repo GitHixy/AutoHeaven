@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.15", "Lessons from your reports", [
+            new(NoteKind.Fixed, "A gaze and a ground attack together: it no longer looks away so long that the other one lands."),
+            new(NoteKind.Fixed, "An open exit behind possible traps: from 90% HP it walks out instead of waiting for minutes."),
+            new(NoteKind.Improved, "Tanks under Amnesia leave coffers with three or more monsters asleep around them."),
+        ]),
         new("0.1.14", "Out of the dead ends", [
             new(NoteKind.Fixed, "Walking back and forth in one spot with possible traps on every way out: it gets out at once instead of starting over (thanks to a player's report)."),
             new(NoteKind.Fixed, "Answers to bug reports also reach those who sent them from an older version."),

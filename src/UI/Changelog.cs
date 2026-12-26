@@ -8,6 +8,16 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.10", "Better dodges, safer tanks", [
+            new(NoteKind.Improved, "Tanks pull smaller packs from floor 61, where monsters hit much harder."),
+            new(NoteKind.Improved, "Regeneration potions from floor 71 are only used when the fight hurts."),
+            new(NoteKind.Fixed, "Attacks that come in two parts: the bot no longer walks back in before the second one lands."),
+            new(NoteKind.Improved, "When two attacks overlap, it picks the way out that is clear of both, or stuns one of them."),
+            new(NoteKind.Improved, "Bosses up to floor 50: tanks and melee keep hitting until it's really time to move."),
+            new(NoteKind.Improved, "Interrupts and stuns are saved for the attacks that need them, and only used in reach."),
+            new(NoteKind.Fixed, "No more waiting in an empty room when possible traps surround the way on."),
+            new(NoteKind.Fixed, "A trip out for potions always comes back with some."),
+        ]),
         new("0.1.9", "Better footwork, fewer lost coffers", [
             new(NoteKind.Fixed, "The end of a run: the last floor counts as cleared as soon as its exit is used, and the duty is never left while the next floor is still loading."),
             new(NoteKind.Fixed, "A cone and a wide blast cast at the same time: the bot walks once to a spot safe from both, instead of turning back and forth between the two."),

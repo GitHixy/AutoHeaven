@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.21", "Out first, then the pomander", [
+            new(NoteKind.Fixed, "Using a pomander roots you for about a second and a half, and it could happen in the middle of a dodge, with the attack about to land. Now it waits until you're out."),
+            new(NoteKind.Improved, "A death is put down to the attack that really landed, so the right one is learned from."),
+        ]),
         new("0.1.20", "Let them sleep", [
             new(NoteKind.Fixed, "Dodging and backing away from a pack wake fewer monsters: it turns back sooner when it nears sleeping ones, and takes the quieter way out of an attack when there's time."),
             new(NoteKind.Improved, "EchoAI's part of the overlay is calmer: a smooth line that turns red only from 30% risk, and a window that no longer changes height during fights."),

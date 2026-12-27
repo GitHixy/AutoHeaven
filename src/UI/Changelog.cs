@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.25", "Magicite from the start", [
+            new(NoteKind.Improved, "On a climb, silver coffers off the way are fetched on floors 7-30 too while there's room for a magicite: that's where most of them turn up. Only near full HP and with time on the clock. Suggested by a player."),
+        ]),
         new("0.1.24", "Let them sleep", [
             new(NoteKind.Fixed, "Machinist: a skill that splashes could still wake a monster next to the target: the hold came late and ended as the target walked away. Now it covers everything on you and lasts 2 seconds longer."),
         ]),

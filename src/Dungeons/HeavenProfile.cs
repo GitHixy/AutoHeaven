@@ -80,6 +80,8 @@ public sealed class HeavenProfile : IDungeonProfile
     public int HardAloneFrom => 61;
     // 1-20 hardly raise a pool past +30, and from 61 a coffer that blows up is too much next to those monsters.
     public (int From, int To) SilverHunt => (31, 60);
+    // Magicite turns up from 7, and more often on 7-30 than anywhere above.
+    public (int From, int To) StoneHunt => (7, 30);
     public bool SilverHoldsStones => true;
     // Ifrit, Garuda, Titan and Odin, out of the magicites.
     public uint[] Allies { get; } = [1185, 1644, 1801, 887];

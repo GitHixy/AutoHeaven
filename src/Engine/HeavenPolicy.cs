@@ -168,6 +168,8 @@ public static class HeavenPolicy
             foreach (var x in new[] { Pomander.Steel, Pomander.Strength })
                 if (p.Count(x) >= (p.Floor > 90 ? 1 : 2) && Fresh(x) && !Lasts(x))
                     return (x, "Deep floor: a spare one for the fights");
+        if (c.LastStrengthNow)
+            return (Pomander.Strength, "Seven minutes left in the set: it lasts to the end");
         if (title && c.SetLate && Spare(Pomander.Strength) && !Lasts(Pomander.Strength) && p.Count(Pomander.Strength) >= 2)
             return (Pomander.Strength, "Catching up on the set clock");
 

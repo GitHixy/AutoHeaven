@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.37", "The gold next to the silver", [
+            new(NoteKind.Fixed, "With the aetherpool at 99/99 silver coffers are left, but while one was the closest, the gold ones nearby were skipped too, even one it was already walking to. Now the free gold ones are opened. Reported by a player."),
+        ]),
         new("0.1.36", "Cinematic camera", [
             new(NoteKind.Added, "Cinematic camera: pick a key in Settings, BossMod and feedback, and press it to film the bot. The camera cuts between seven kinds of shot. The interface goes away: what's left is the fight's numbers, your HP and the target's, and a panel with what the bot is doing. The key again brings everything back. It changes only the picture, not how the bot plays."),
             new(NoteKind.Fixed, "With Mapping the Realm doing the walking, it could run into the wall beside a door and stay there. The map of the walls we draw for VBM showed the sides of a doorway as open ground: now only its middle is, and VBM goes through there. Reported by a player."),

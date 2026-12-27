@@ -79,6 +79,7 @@ public sealed class HeavenProfile : IDungeonProfile
     public bool KeepInterrupt => true;
     public int PotionsSoonerFrom => 61;
     public int HardAloneFrom => 61;
+    public int TankAloneFrom => 71;
     // 1-20 hardly raise a pool past +30, and from 61 a coffer that blows up is too much next to those monsters.
     public (int From, int To) SilverHunt => (31, 60);
     // Magicite turns up from 7, and more often on 7-30 than anywhere above.

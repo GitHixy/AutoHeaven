@@ -9,7 +9,7 @@ public static partial class Changelog
     public static readonly Release[] Releases =
     [
         new("0.1.34", "One at a time down there", [
-            new(NoteKind.Changed, "Tanks now always fight one monster at a time from floor 71, however many defensives are ready. In the recorded runs tanks there died about three times as often per monster with two or more on them as with one."),
+            new(NoteKind.Changed, "Tanks now always fight one monster at a time from floor 71, however many defensives are ready. In the recorded runs tanks there died almost four times as often per monster with two or more on them as with one."),
         ]),
         new("0.1.33", "The next room's gold", [
             new(NoteKind.Improved, "About a quarter of the gold coffers were in rooms it never walked into. With the exit open and at least 10 minutes to spare, it now fetches the free ones close by, for more pomanders. Only when no monster is asleep around them or on the way, and no possible trap either. Up to floor 60. Suggested by a player."),

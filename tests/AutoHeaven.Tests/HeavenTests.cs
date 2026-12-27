@@ -90,6 +90,20 @@ public class HeavenPolicyTests
     private static Pomander? Pick(PomanderContext c) => HeavenPolicy.Decide(c)?.Pomander;
 
     [Theory]
+    [InlineData(3, 2, false, true)]
+    [InlineData(2, 2, false, false)] // kept for three
+    [InlineData(3, 1, false, false)]
+    [InlineData(3, 2, true, false)]  // a pack the tank took
+    public void One_of_three_witchings_goes_on_two_monsters(int count, int aggro, bool packs, bool used)
+    {
+        var c = Ctx(35, (Pomander.Witching, count));
+        c.InCombat = true;
+        c.Aggro = aggro;
+        c.TankPacks = packs;
+        Assert.Equal(used ? Pomander.Witching : null, Pick(c));
+    }
+
+    [Theory]
     [InlineData(38, 400, 0, Pomander.Strength)]
     [InlineData(38, 480, 0, null)]      // the boss may still need it
     [InlineData(38, 400, 300, null)]    // one is running already

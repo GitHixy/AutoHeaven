@@ -27,7 +27,7 @@ It shares its core with [AutoPalace](https://github.com/GitHixy/AutoPalace) (Pal
 | Plugin | Why |
 | --- | --- |
 | **BossMod (VBM)** | Fights, dodges and explores each floor, with its Deep Dungeon AI and a module for each of the nine bosses. |
-| **vnavmesh** | Walks to Kyusei and the Confederate custodian on Onokoro, and around boss arenas. |
+| **Mapping the Realm** (2.0 or later) | Walks to Kyusei and the Confederate custodian on Onokoro, around boss arenas, and every route AutoHeaven plans on the floors. It takes the place of vnavmesh: turn that one off. If you only have vnavmesh, that still works. Repository: `https://love.puni.sh/ment.json` |
 | **Palantir** | Known trap locations, so VBM and the bot's own walks steer around them. |
 
 Heaven-on-High needs *Knocking on Heaven's Door* (level 61, after floor 50 of the Palace of the Dead and the main scenario quest *Tide Goes in, Imperials Go Out*).

@@ -62,6 +62,8 @@ public static class HeavenPolicy
                 if (Fresh(Pomander.Frailty)) return (Pomander.Frailty, $"{c.Aggro} enemies on us and no Witching: Frailty");
             }
         }
+        if (cfg.PomanderEmergency && c.SpareWitching && WitchingReady() && c.SincePetrification >= TimeSpan.FromSeconds(StoneRule.Lasts))
+            return (Pomander.Witching, $"{c.Aggro} enemies on us: one of three Witchings");
 
         // ------------------------------------------------------------ emergencies
         if (cfg.PomanderEmergency && c.InCombat && c.HpRatio < c.Plan.EmergencyHp)

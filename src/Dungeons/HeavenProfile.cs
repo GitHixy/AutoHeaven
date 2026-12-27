@@ -29,6 +29,7 @@ public sealed class HeavenProfile : IDungeonProfile
     // Maygi's handbook: from 51 nearly every marked area kills, from 61 "things start to get spicy", from 71 plain
     // attacks alone can kill and a second monster is death for anyone but a tank.
     public int DeepFloor => 71;
+    public (int From, int To) AlteredFloors => (1, 58);
     public int FarCoffersUpTo => 60;
     public int PairsApartFrom => 61;
     public int AreasKillFrom => 51;

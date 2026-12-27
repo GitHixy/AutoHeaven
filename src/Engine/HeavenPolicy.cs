@@ -1,4 +1,5 @@
 using System;
+using AutoPalace.Dungeons;
 using AutoPalace.Game;
 
 namespace AutoPalace.Engine;
@@ -211,10 +212,12 @@ public static class HeavenPolicy
         // seconds: two wait for the deep ones.
         if (!lastOfSet && fresh(Pomander.Flight) && (p.Floor >= 70 || p.Count(Pomander.Flight) >= 3 || c.SetLate))
             return (Pomander.Flight, "Fewer monsters on the next floor");
+        if (AlterRule.Worth(p.Floor, p.Count(Pomander.Alteration), Dungeon.Current.AlteredFloors, c.SetLate, c.UsedThisFloor) && fresh(Pomander.Alteration))
+            return (Pomander.Alteration, "A spare one: a room of mimics or mandragoras on the next floor");
         if (c.UsedThisFloor.Contains(Pomander.Fortune) || c.UsedThisFloor.Contains(Pomander.Affluence)) return null;
         // Affluence and Flight together only fill the next floor for nothing: from 91 the coffers aren't worth it.
         var affluence = !lastOfSet && p.Floor < 91;
-        var killsHere = c.Plan.Clear != Learning.ClearMode.Passage || !affluence;
+        var killsHere = c.Altered || c.Plan.Clear != Learning.ClearMode.Passage || !affluence;
         if (killsHere && has(Pomander.Fortune)) return (Pomander.Fortune, "Better coffers (a floor of kills)");
         if (affluence && has(Pomander.Affluence)) return (Pomander.Affluence, "More coffers on the next floor");
         return has(Pomander.Fortune) ? (Pomander.Fortune, "Better coffers") : null;

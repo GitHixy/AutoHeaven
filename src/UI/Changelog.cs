@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.44", "Gold coffers by the way out", [
+            new(NoteKind.Fixed, "Title runs from floor 71: with the Beacon open, gold coffers more than about 5 yalms off the way were left behind, "
+                + "even with plenty of time in the set. Now they're opened with 5 minutes or more to spare, when nothing is asleep near them. Reported by a player."),
+        ]),
         new("0.1.43", "Waiting for the kill to count", [
             new(NoteKind.Fixed, "Monsters that blow up as they die count as killed about 2 seconds later. With the Beacon still closed, the bot could start "
                 + "another fight in between for nothing. Now it waits for that kill to count. Suggested by a player."),

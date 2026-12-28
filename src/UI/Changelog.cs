@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.51", "Short steps in boss fights", [
+            new(NoteKind.Fixed, "Turning away from a boss's gaze: since the last few versions the short step was cancelled as soon as it began, so Neuro Squama (floor 20) and Eye of the Fire (floor 50) could catch you. The same went for short dodges in boss fights."),
+        ]),
         new("0.1.50", "Tanks let monsters sleep", [
             new(NoteKind.Fixed, "Tanks: Reprisal no longer goes off with a monster asleep in its reach, which it woke up. Area attacks wait too while two or more sleep in reach. Reported by a player."),
         ]),

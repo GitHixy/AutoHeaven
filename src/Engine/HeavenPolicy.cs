@@ -129,7 +129,7 @@ public static class HeavenPolicy
         // Keep a Raising on us all the time: it stays until a KO uses it or the set ends. Up to 50 two wait for the deep
         // floors: over every player's floors 78 were armed there for 2 deaths in 1,991, and 18 below for 27 in 539. Low HP
         // still arms one anywhere.
-        if (title && !c.RaisingArmed && Fresh(Pomander.Raising) && (p.Floor > 50 || p.Count(Pomander.Raising) >= 3))
+        if (cfg.PomanderRaisingOnBoss && title && !c.RaisingArmed && Fresh(Pomander.Raising) && (p.Floor > 50 || p.Count(Pomander.Raising) >= 3))
             return (Pomander.Raising, "A second life ready");
 
         // ------------------------------------------------------------ boss floor, before the pull

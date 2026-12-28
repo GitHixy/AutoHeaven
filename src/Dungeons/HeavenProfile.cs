@@ -86,6 +86,7 @@ public sealed class HeavenProfile : IDungeonProfile
     // Magicite turns up from 7, and more often on 7-30 than anywhere above.
     public (int From, int To) StoneHunt => (7, 30);
     public bool SilverHoldsStones => true;
+    public bool StoneIsSpare(byte stone) => stone != 0 && stone != Engine.MagicitePolicy.Elder;
     // Ifrit, Garuda, Titan and Odin, out of the magicites.
     public uint[] Allies { get; } = [1185, 1644, 1801, 887];
     // Komainu (damage dealt), Inugami (damage taken) and Senri, the "Fat Cat" (regen), each with its Favor.

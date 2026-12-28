@@ -12,6 +12,9 @@ public static class MagicitePolicy
     /// <param name="stones">Which magicite each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
     {
+        // The coffer's takes its place: a floor cleared for nothing.
+        if (m.Title && m.RoomWanted && !m.Boss && System.Array.FindIndex(stones, s => s != 0 && s != Elder) is >= 0 and var spare)
+            return (spare, "three held and one more in the coffer: a free floor");
         if (!m.Title || !m.InCombat || m.Aggro == 0) return null;
         var elder = System.Array.IndexOf(stones, Elder);
         // Onra (90) is the last boss and the longest fight of the climb.

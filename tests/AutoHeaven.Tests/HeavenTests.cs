@@ -402,6 +402,15 @@ public class MagicitePolicyTests
     private static int? Slot(byte[] stones, StoneMoment m) => MagicitePolicy.Decide(stones, m)?.Slot;
 
     [Fact]
+    public void ASpareOneMakesRoomForTheCoffersOne()
+    {
+        var calm = Fight(37, aggro: 0) with { InCombat = false };
+        Assert.Null(Slot([4, 1, 3], calm));
+        Assert.Equal(1, Slot([4, 1, 3], calm with { RoomWanted = true }));
+        Assert.Null(Slot([4, 4, 4], calm with { RoomWanted = true }));
+    }
+
+    [Fact]
     public void ACarefulFloorDoesNotSpendAStoneEarly()
     {
         Assert.Null(Slot([2, 0, 0], Fight(61, hp: 0.6f, raising: false) with { EmergencyHp = 0.65f }));

@@ -8,6 +8,16 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.48", "Coffers, mimics and altered rooms", [
+            new(NoteKind.Added, "Title runs, three magicites held: silver coffers are still opened, and if there's another magicite inside, one that isn't an Elder is used "
+                + "to make room. It clears the floor and the coffer's takes its place. Suggested by a player."),
+            new(NoteKind.Improved, "The Korrigans an Alteration makes are killed first: they die in a hit and count for the Beacon like any other monster. Suggested by a player."),
+            new(NoteKind.Improved, "Quivering Coffers are pulled one at a time from range when others sleep next to them, by tanks too. Reported by a player."),
+            new(NoteKind.Fixed, "With three of a pomander held, a coffer's one was sometimes left behind after VBM used one to make room, or for the next fight. Now that coffer comes first. Reported by a player."),
+            new(NoteKind.Fixed, "A Concealment used to make room for a coffer's one started the walk to the Beacon and left the coffer. Reported by a player."),
+            new(NoteKind.Improved, "The wait for a dead monster's kill to count is only for when the Beacon is close to opening."),
+            new(NoteKind.Improved, "Bug reports also carry the log lines from before the last death, unless the game was restarted since."),
+        ]),
         new("0.1.47", "Pomanders used by VBM or by hand count", [
             new(NoteKind.Fixed, "A pomander used by hand, or by VBM's own setting to make room for a coffer's, went unnoticed, and a second one could follow for nothing "
                 + "(an Intuition for a hoard already shown). Now it counts as used on that floor. Reported by a player."),

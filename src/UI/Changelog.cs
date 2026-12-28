@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.49", "Tanks and crowded rooms", [
+            new(NoteKind.Improved, "Tanks from floor 51: with three or more other monsters within 18 yalms, one is pulled out from range and fought away from the rest, instead of "
+                + "in the middle of them. If a fight starts there, the tank backs away the way it came. Packs stay as they were. Reported by a player."),
+            new(NoteKind.Fixed, "Tanks taking packs: after pulling a Quivering Coffer from range, they now back away from the others with it."),
+        ]),
         new("0.1.48", "Coffers, mimics and altered rooms", [
             new(NoteKind.Added, "Title runs, three magicites held: silver coffers are still opened, and if there's another magicite inside, one that isn't an Elder is used "
                 + "to make room. It clears the floor and the coffer's takes its place. Suggested by a player."),

@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.41", "EchoAI watches the patrols", [
+            new(NoteKind.Added, "EchoAI follows the monsters that walk about and learns their rounds on the floor. When one is about to come within reach of a fight with one or two monsters, the fight moves off its path before it joins. The overlay says which one is coming and in how many seconds. A tank taking packs still takes them."),
+            new(NoteKind.Fixed, "Moving a fight away from sleeping monsters: once at the quiet spot, VBM could walk you straight back next to them. Now you stay there until the monster has come to you. And the spot is no longer picked next to another monster that sleeps."),
+            new(NoteKind.Improved, "When turning off BossModReborn takes some of VBM's functions away, the plugin now says so and how to fix it, instead of only that VBM isn't answering. Reported by a player."),
+            new(NoteKind.Improved, "An answer to one of your bug reports is now hard to miss: a pulsing bar across the overlay and the main window, until you click it to read."),
+            new(NoteKind.Fixed, "With Mapping the Realm, on the first floor with a new layout VBM could be without a map of the walls for half a minute, and get stuck on the rocks in the middle of rooms. Now it waits for the floor to be in place, and tries again sooner. Reported by a player."),
+        ]),
         new("0.1.40", "Let them sleep", [
             new(NoteKind.Added, "Cinematic camera: twelve new shots. Zooms out and in, from the floor up, straight down; in a fight what the monster sees, over its shoulder, a duel from the side; on a boss its entrance, the whole room from above and one for the victory."),
             new(NoteKind.Fixed, "Tanks: with one or two monsters on you, area attacks could wake others sleeping right next to the fight, most of all a Warrior's under Raw Intuition or Bloodwhetting. Now they hit one at a time there, unless the plan has room for the ones asleep. Reported by a player."),

@@ -31,6 +31,7 @@ public sealed class HeavenProfile : IDungeonProfile
     public int DeepFloor => 71;
     public (int From, int To) AlteredFloors => (1, 58);
     public int PairsApartFrom => 61;
+    public int GuardedGoldUpTo => 70;
     public int AreasKillFrom => 51;
 
     // Floor 1 starts at 61, the dungeon syncs to 70.

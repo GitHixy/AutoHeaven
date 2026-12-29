@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.55", "More gold coffers", [
+            new(NoteKind.Added, "Gold coffers with one or two monsters asleep next to them are no longer left behind once the exit is open: everyone but tanks pulls them away one by one first, with 10 minutes to spare and 70% HP, up to floor 70."),
+            new(NoteKind.Fixed, "Ranged pulls: when the game refused the shot because something small was in the way, the same spot was tried again for up to 20 seconds. Now it steps closer."),
+        ]),
         new("0.1.54", "The dangerous ones first", [
             new(NoteKind.Fixed, "Heavenly Mammoth (floors 74-77): Tusk Butt, which hits for most of your HP with no cast right after Wooly Inspiration, is now stepped away from."),
             new(NoteKind.Improved, "Who dies first: with several monsters on you, the one that hits hardest for the HP it has left. How hard each one hits comes from the fight recordings players share. Two asleep together: the harder one is pulled out first."),

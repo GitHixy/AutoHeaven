@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.64", "Heavenly Naga, and tanks in deadly attacks", [
+            new(NoteKind.Fixed, "Heavenly Naga (51-54): the character steps out of Calcifying Mist's reach as soon as the cast starts, and still turns away at the end when close. It only turned away in the last second and a half, and being petrified there ends the run. Reported by a player."),
+            new(NoteKind.Fixed, "Tanks, from floor 51 on: when BossMod stops just inside an attack on the ground, the character walks out of it by itself in a fight too, as it already did on the other jobs. These attacks can kill a tank at full HP."),
+        ]),
         new("0.1.63", "Run time and coffers left behind", [
             new(NoteKind.Added, "The overlay shows how long the title run has taken so far, next to the floor. Only the time inside counts, not the breaks between sessions."),
             new(NoteKind.Fixed, "A coffer next to the way out could be left behind without a way to it being looked for, when another coffer had just been given up. Reported by a player."),

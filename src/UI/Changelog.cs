@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.60", "Groups on the way out", [
+            new(NoteKind.Fixed, "Two or more monsters asleep halfway to the open exit are now pulled out from range one by one, like those right next to it. The character could walk past them and wake both. For damage dealers and healers, and tanks where they fight one at a time. Reported by a player."),
+        ]),
         new("0.1.59", "Steadier on the way out", [
             new(NoteKind.Improved, "Tanks never fight a Heavenly Onryo together with another monster."),
             new(NoteKind.Improved, "Tanks that take packs pull apart the monsters by the exit when one of them has to be fought alone."),

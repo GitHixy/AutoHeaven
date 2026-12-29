@@ -7,6 +7,20 @@ using Xunit;
 
 namespace AutoHeaven.Tests;
 
+/// <summary>The Heavenly Naga's gaze (51-54): out of its cone, and turned away as well while close.</summary>
+public class CalcifyingMistTests
+{
+    [Fact]
+    public void ItsConeIsKnown() => Assert.True(GazeRule.Fans[GazeRule.CalcifyingMist] >= 90);
+
+    [Theory]
+    [InlineData(GazeRule.CalcifyingMist, 3f, true)]
+    [InlineData(GazeRule.CalcifyingMist, 9.5f, true)]
+    [InlineData(GazeRule.CalcifyingMist, 12f, false)]
+    [InlineData(GazeRule.CursedGaze, 3f, false)]
+    public void TurnsAwayToo(uint action, float distance, bool turn) => Assert.Equal(turn, GazeRule.TurnToo(action, distance, 7.8f));
+}
+
 /// <summary>Heaven-on-High's profile: the values the rest of the plugin builds on.</summary>
 public class HeavenProfileTests
 {

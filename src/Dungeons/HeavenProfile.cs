@@ -82,6 +82,8 @@ public sealed class HeavenProfile : IDungeonProfile
     public int HardAloneFrom => 61;
     public int TankAloneFrom => 71;
     public int TankCrowdsFrom => 51;
+    // Heavenly Onryo (61-69): of a tank's fights with one of two on us, 30% went under 35% HP (60 recorded), against 16% for other pairs (182) and 6% alone (187).
+    public uint[] FoughtAlone { get; } = [7265];
     // 1-20 hardly raise a pool past +30, and from 61 it's only for the magicite.
     public (int From, int To) SilverHunt => (31, 60);
     // Magicite turns up from 7. To the end: only coffers with nobody asleep around them nor on the way, and HP nearly full.

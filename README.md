@@ -63,4 +63,4 @@ The core comes from the `core/` submodule; with a `DeepDungeonCore` folder next 
 
 ## License
 
-GPL-3.0. Monster data from [NecroLens](https://github.com/Jukkales/NecroLens) (MIT, see `data/NECROLENS-LICENSE.txt`). EchoAI's trained model, shipped inside the releases, is not covered by it: all rights reserved, and GitHixy permits distributing it with the plugin.
+GPL-3.0. Monster data from [NecroLens](https://github.com/Jukkales/NecroLens) (MIT, see `data/NECROLENS-LICENSE.txt`). [EchoAI](https://github.com/GitHixy/EchoAI), the trained model shipped inside the releases, is GPL-3.0 too.

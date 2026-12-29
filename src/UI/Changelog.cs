@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.62", "Corners, Pox and dodging", [
+            new(NoteKind.Fixed, "In a fight, a monster close enough to hit but out of sight behind a corner is walked around to. The character could stand there taking hits without fighting back."),
+            new(NoteKind.Fixed, "With Accursed Pox, HP doesn't come back by resting: the character no longer stops to wait for it, and uses potions instead."),
+            new(NoteKind.Fixed, "Ring-shaped attacks aimed at us on normal floors: the character goes to the safe middle at its real size, or out of the ring when that is closer."),
+            new(NoteKind.Improved, "Getting out of a cone takes the shortest way out, not always the monster's back, and never through the cone."),
+            new(NoteKind.Fixed, "BossMod could stop working while the next floor was loading, and the run stood still until it was reloaded."),
+        ]),
         new("0.1.61", "Shared core update", [
             new(NoteKind.Improved, "Shared core updated along with the other plugins. Nothing changes in this dungeon."),
         ]),

@@ -8,6 +8,15 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.54", "The dangerous ones first", [
+            new(NoteKind.Fixed, "Heavenly Mammoth (floors 74-77): Tusk Butt, which hits for most of your HP with no cast right after Wooly Inspiration, is now stepped away from."),
+            new(NoteKind.Improved, "Who dies first: with several monsters on you, the one that hits hardest for the HP it has left. How hard each one hits comes from the fight recordings players share. Two asleep together: the harder one is pulled out first."),
+            new(NoteKind.Improved, "Melee, ranged and casters: a patrol walking about in the same room as sleeping monsters is pulled first, before it joins the fight halfway."),
+            new(NoteKind.Fixed, "Ranged jobs turning round before a sleeping monster no longer stop in the way of a patrol."),
+            new(NoteKind.Improved, "Gold coffers in other rooms, with the exit open and time to spare, are now fetched on every floor, the deepest too, when no monster is near them nor on the way. Runs that reach the hard sets with more pomanders get through them more often."),
+            new(NoteKind.Added, "Bard, Machinist and Dancer use Peloton between fights while Sprint is on cooldown."),
+            new(NoteKind.Added, "Skills nobody was pressing: Troubadour (Bard), Equilibrium and Shake It Off (Warrior), Bulwark and Divine Veil (Paladin), Dark Missionary (Dark Knight), Heart of Light (Gunbreaker), Manaward (Black Mage), Addle (casters) and Second Wind (melee)."),
+        ]),
         new("0.1.53", "The right save slot", [
             new(NoteKind.Fixed, "Continue a run you started yourself: it suggested the slot of the bot's last run even when that run was over, and the game won't open that one. It now suggests the other slot, and a wrong pick can be corrected."),
             new(NoteKind.Fixed, "Going to an inn: the trip could stop in front of the innkeeper and give up instead of asking for the room."),

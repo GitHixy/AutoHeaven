@@ -30,7 +30,6 @@ public sealed class HeavenProfile : IDungeonProfile
     // attacks alone can kill and a second monster is death for anyone but a tank.
     public int DeepFloor => 71;
     public (int From, int To) AlteredFloors => (1, 58);
-    public int FarCoffersUpTo => 60;
     public int PairsApartFrom => 61;
     public int AreasKillFrom => 51;
 

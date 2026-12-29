@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.57", "A clear shot", [
+            new(NoteKind.Fixed, "Pulls from range with a corner or something small in the way: it stood there trying to shoot, sometimes twice from the same spot. The game is now asked whether the monster is in sight before stopping, and a refused shot is tried again from closer."),
+            new(NoteKind.Fixed, "Two pulled instead of one: a patrol that walked in just as the first shot went at another monster became the new target, and both came. The one already being shot at is now kept."),
+            new(NoteKind.Improved, "Everyone but tanks: gold coffers with no monster next to them are opened before the next fight, and so are silver ones."),
+            new(NoteKind.Fixed, "Hoard sacks: with the last one appraised, the appraiser's list could stay open and it kept clicking on it for up to two minutes. It closes it after 3 seconds."),
+            new(NoteKind.Improved, "When a fight ends rooms away from where it began, it goes back for the coffers left there: from up to 80 yalms instead of 45, if the way wakes nobody."),
+            new(NoteKind.Improved, "Title runs: silver coffers off the way are fetched to the last floors while there is room for a magicite, when no monster is near them and HP is nearly full. It used to stop at floor 60. Ranged jobs shot at the next monster in sight and left up to twice as many shut as tanks."),
+        ]),
         new("0.1.56", "Guarded coffers", [
             new(NoteKind.Fixed, "A gold coffer with a single monster asleep next to it, once the exit is open: when that monster could not be pulled, the same pull was tried again and again. It is now left after the first try."),
         ]),

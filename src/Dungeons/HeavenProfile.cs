@@ -82,10 +82,10 @@ public sealed class HeavenProfile : IDungeonProfile
     public int HardAloneFrom => 61;
     public int TankAloneFrom => 71;
     public int TankCrowdsFrom => 51;
-    // 1-20 hardly raise a pool past +30, and from 61 a coffer that blows up is too much next to those monsters.
+    // 1-20 hardly raise a pool past +30, and from 61 it's only for the magicite.
     public (int From, int To) SilverHunt => (31, 60);
-    // Magicite turns up from 7, and more often on 7-30 than anywhere above.
-    public (int From, int To) StoneHunt => (7, 30);
+    // Magicite turns up from 7. To the end: only coffers with nobody asleep around them nor on the way, and HP nearly full.
+    public (int From, int To) StoneHunt => (7, 98);
     public bool SilverHoldsStones => true;
     public bool StoneIsSpare(byte stone) => stone != 0 && stone != Engine.MagicitePolicy.Elder;
     // Ifrit, Garuda, Titan and Odin, out of the magicites.

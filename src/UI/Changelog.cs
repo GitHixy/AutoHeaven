@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.65", "Safer walks and Hyper-Potions", [
+            new(NoteKind.Fixed, "On the way to a hiding place, the character waits for another attack that is about to land across it, instead of running through it."),
+            new(NoteKind.Fixed, "With nothing left to fight and the Beacon of Passage still closed, the character walks to another room. It now stops as soon as a monster is in sight there, and pulls from a distance. It used to walk right up to the group and wake them all."),
+            new(NoteKind.Added, "Hyper-Potions in your bag are counted and drunk like Super-Potions and Max-Potions, and the one that heals you most goes first. If you're saving them for Eureka Orthos, leave them out of your bag. Suggested by players."),
+            new(NoteKind.Fixed, "With no room left for one more magicite, title runs use one to take the one in a silver coffer. The character walked off before using it, and the coffer was left behind. It now stands still until it's done."),
+            new(NoteKind.Improved, "With the Beacon of Passage open, a lone sleeping monster that can't be passed without waking it is pulled from range first, instead of being walked into. Tanks taking packs still walk in. Reported by a player."),
+            new(NoteKind.Improved, "Going back and forth against the same wall with nothing to fight in reach, the character goes to another room after 20 seconds, instead of trying the same spot again."),
+        ]),
         new("0.1.64", "Heavenly Naga, and tanks in deadly attacks", [
             new(NoteKind.Fixed, "Heavenly Naga (51-54): the character steps out of Calcifying Mist's reach as soon as the cast starts, and still turns away at the end when close. It only turned away in the last second and a half, and being petrified there ends the run. Reported by a player."),
             new(NoteKind.Fixed, "Tanks, from floor 51 on: when BossMod stops just inside an attack on the ground, the character walks out of it by itself in a fight too, as it already did on the other jobs. These attacks can kill a tank at full HP."),

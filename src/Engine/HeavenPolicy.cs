@@ -28,7 +28,7 @@ public static class HeavenPolicy
 
         // No items: Serenity is the only way out. Up to 50 the potions are hardly needed and the last one is kept.
         if (c.ItemPenalty)
-            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 50 || p.Count(Pomander.Serenity) >= 2)
+            return cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.LiftItemPenalty(50)
                 ? (Pomander.Serenity, "No items on this floor") : null;
         // Steel and Strength carry over floors: a new one while the last has more than two minutes left wastes it.
         bool Lasts(Pomander x) => x switch
